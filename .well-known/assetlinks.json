@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.ishanolg_stack.twa",
+    "sha256_cert_fingerprints": ["73:A9:B2:8E:1F:48:30:D2:5C:16:1E:35:77:90:FB:CE:68:13:29:02:C2:82:64:67:BE:31:C2:D3:F8:41:EA:E6"]
+  }
+}]
