@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b0e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="L'ESSENCE DE MAX NOIR" />
+  <link rel="icon" type="image/png" href="logo.jpg" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
+  <title>L'ESSENCE DE MAX NOIR | Стойкая дубайская и номерная парфюмерия</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --card: #15151b;
+      --card-border: #262630;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text: #f4f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 95px; }
+
+    header {
+      background: linear-gradient(180deg, #1b1b22 0%, #0b0b0e 100%);
+      border-bottom: 1px solid var(--card-border);
+      padding: 22px 14px 18px;
+      text-align: center;
+    }
+    .logo-wrap {
+      margin: 0 auto 10px;
+      width: 112px;
+      height: 112px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      background: #1a1a1a;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    header h1 { font-size: 23px; letter-spacing: 1.5px; color: #fff; }
+    header .sub-noir { font-size: 12px; letter-spacing: 4px; color: var(--gold); margin-top: 2px; font-weight: 600; }
+    header p { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.45; max-width: 620px; margin-inline: auto; }
+
+    .install-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .search-wrap { max-width: 920px; margin: 12px auto 0; padding: 0 14px; }
+    .search-input {
+      width: 100%;
+      background: #15151b;
+      border: 1px solid var(--card-border);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 11, 14, 0.96);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--gold); color: #000; font-weight: 700; border-color: var(--gold); }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 14px; }
+    .tier-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      background: #14141a;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 12px;
+    }
+    .tier-table th, .tier-table td { padding: 9px 10px; border-bottom: 1px solid var(--card-border); text-align: left; }
+    .tier-table th { color: var(--gold); background: #1a1a22; }
+    .tier-table td strong { color: #fff; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 13px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card.lux { border-color: rgba(212, 175, 55, 0.45); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .num-badge { font-size: 11.5px; font-weight: 700; color: var(--gold); background: var(--gold-soft); padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
+    .hit-badge { font-size: 10px; font-weight: 700; color: #000; background: var(--gold); padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
+    .card h3 { font-size: 16px; color: #fff; margin-top: 8px; line-height: 1.3; }
+    .notes { font-size: 12px; color: var(--muted); margin: 8px 0 12px; line-height: 1.4; }
+
+    .size-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 11px; }
+    .size-opt {
+      background: #1e1e26;
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 7px 4px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .size-opt.selected { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); font-weight: 700; }
+
+    .add-btn { width: 100%; background: var(--gold); color: #000; border: none; padding: 10px; border-radius: 9px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+    .add-btn:active { transform: scale(0.98); }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #181820;
+      border-top: 1px solid var(--gold);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+    }
+    .cart-info { font-size: 13.5px; }
+    .cart-info strong { color: var(--gold); font-size: 16px; }
+    .open-cart-btn { background: var(--gold); color: #000; border: none; padding: 10px 18px; border-radius: 9px; font-weight: 700; font-size: 14px; cursor: pointer; }
+
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82); z-index: 30; align-items: flex-end; justify-content: center; }
+    .modal.open { display: flex; }
+    .modal-box { background: #15151b; width: 100%; max-width: 520px; border-radius: 18px 18px 0 0; padding: 20px; max-height: 86vh; overflow-y: auto; border-top: 1px solid var(--gold); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 22px; cursor: pointer; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--card-border); font-size: 13px; gap: 8px; }
+    .rm-btn { color: #ef4444; background: none; border: none; font-size: 16px; cursor: pointer; padding: 2px 6px; }
+    .order-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .send-btn { width: 100%; padding: 11px; border-radius: 10px; border: none; font-weight: 700; font-size: 13.5px; cursor: pointer; text-align: center; text-decoration: none; display: block; }
+    .btn-copy { background: var(--gold); color: #000; }
+    .btn-tg { background: #229ED9; color: #fff; }
+    .btn-wa { background: #25D366; color: #000; }
+
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #000; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; display: none; z-index: 50; }
+  </style>
+</head>
+<body>
+<div class="toast" id="toast">Добавлено в корзину!</div>
+
+<header>
+  <div class="logo-wrap">
+    <img src="logo.jpg" alt="L'ESSENCE DE MAX NOIR" />
+  </div>
+  <div class="brand-tag">Прямые поставки из Дубая • ОАЭ</div>
+  <h1>L'ESSENCE DE MAX</h1>
+  <div class="sub-noir">NOIR</div>
+  <p>Номерная парфюмерия в стеклянных флаконах-спреях <strong>10 мл / 20 мл / 50 мл</strong>.<br>
+  <strong>Стойкость:</strong> 8–12+ часов на коже • 2–3 дня на одежде. Есть тестеры.</p>
+  <button class="install-btn" id="install-btn" onclick="installApp()">📲 Установить как приложение на телефон</button>
+</header>
+
+<div class="search-wrap">
+  <input type="text" class="search-input" id="search" placeholder="🔍 Поиск по номеру (№ 501, № 301, № 108) или названию..." oninput="renderCatalog()" />
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" onclick="setFilter('all', this)">Все ароматы (31)</button>
+  <button class="filter-btn" onclick="setFilter('lux', this)">1. MAX LUX ✨ № 501–516 (16)</button>
+  <button class="filter-btn" onclick="setFilter('selective', this)">2. SELECTIVE № 301–306 (6)</button>
+  <button class="filter-btn" onclick="setFilter('classic', this)">3. Классика № 107–125 (9)</button>
+</div>
+
+<div class="container">
+  <table class="tier-table">
+    <thead>
+      <tr>
+        <th>Коллекция / Номера</th>
+        <th>10 мл</th>
+        <th>20 мл</th>
+        <th>50 мл</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+              <td><strong>1. MAX LUX ✨ (№ 501–516)</strong> — Дубай Оригинал</td>
+      <td><strong>1 400 ₽</strong></td>
+      <td><strong>2 500 ₽</strong></td>
+      <td><strong>5 200 ₽</strong></td>
+
+      </tr>
+      <tr>
+        <td><strong>2. SELECTIVE (№ 301–306)</strong> — Ниша / Стойкие</td>
+        <td><strong>700 ₽</strong></td>
+        <td><strong>1 200 ₽</strong></td>
+        <td><strong>2 400 ₽</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Классика (№ 107–125)</strong> — Повседневные</td>
+        <td><strong>500 ₽</strong></td>
+        <td><strong>850 ₽</strong></td>
+        <td><strong>1 750 ₽</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid" id="catalog"></div>
+</div>
+
+<div class="cart-bar">
+  <div class="cart-info">
+    Корзина: <span id="cart-count">0</span> шт. • <strong id="cart-total">0 ₽</strong>
+  </div>
+  <button class="open-cart-btn" onclick="toggleModal(true)">Оформить заказ</button>
+</div>
+
+<div class="modal" id="cart-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Ваш заказ — L'ESSENCE DE MAX NOIR</h3>
+      <button class="close-btn" onclick="toggleModal(false)">✕</button>
+    </div>
+    <div id="cart-items"></div>
+    <div style="margin-top:14px; font-size:16px; font-weight:700; text-align:right;">
+      Итого: <span id="modal-total" style="color:var(--gold)">0 ₽</span>
+    </div>
+    <div class="order-actions">
+      <button class="send-btn btn-copy" onclick="copyOrder()">📋 Скопировать заказ (для MAX / Imo)</button>
+      <a class="send-btn btn-tg" id="tg-link" href="#" target="_blank">Отправить в Telegram (+7 981 896-23-55)</a>
+      <a class="send-btn btn-wa" id="wa-link" href="#" target="_blank">WhatsApp Dubai (+971 56 930-58-04)</a>
+    </div>
+    <p style="font-size:11px; color:var(--muted); text-align:center; margin-top:12px; line-height:1.4;">
+      MAX / Imo / Тел (RU): +7 981 896-23-55 • WhatsApp (Dubai): +971 56 930-58-04<br>
+      Усть-Луга • Кингисепп • Санкт-Петербург
+    </p>
+  </div>
+</div>
+<script>
+  const PRICING = {
+  lux:       { "10 мл": 1400, "20 мл": 2500, "50 мл": 5200 },
+  selective: { "10 мл": 700,  "20 мл": 1200, "50 мл": 2400 },
+  classic:   { "10 мл": 500,  "20 мл": 850,  "50 мл": 1750 }
+};
+
+
+    
+
+  const ITEMS = [
+    { id: "501", line: "lux", code: "№ 501 • MAX LUX", hit: true, name: "Infinity Silver", notes: "Калабрийский бергамот, сычуаньский перец, лаванда, папуасская ваниль, амброксан. (10–12+ ч)" },
+    { id: "502", line: "lux", code: "№ 502 • MAX LUX", hit: true, name: "Infinity Intense", notes: "Цитрусы, травы, лаванда, шалфей, герань, насыщенная древесная база. (8–10 ч)" },
+    { id: "503", line: "lux", code: "№ 503 • MAX LUX", hit: true, name: "D'Amour Hot", notes: "Трубочный табак, колумбийский кофе, ваниль, бобы тонка, какао, пачули, амбра. (12+ ч)" },
+    { id: "504", line: "lux", code: "№ 504 • MAX LUX", hit: true, name: "Black Rouge", notes: "Фисташка, груша, мандарин, миндаль, магнолия, флердоранж, тёплая амбра. (10–12 ч)" },
+    { id: "505", line: "lux", code: "№ 505 • MAX LUX", hit: false, name: "Innocent", notes: "Кардамон, гваяковое дерево, кедр, пачули, кашемировое дерево, амбра, ваниль." },
+    { id: "506", line: "lux", code: "№ 506 • MAX LUX", hit: true, name: "Delicate Rose", notes: "Ландыш, груша, белый мускус, ваниль, карамель, сандал, амбра, бобы тонка." },
+    { id: "507", line: "lux", code: "№ 507 • MAX LUX", hit: false, name: "Chrome", notes: "Бергамот, берёза, ирис, перец, амбра, чай, ветивер, дубовый мох, кедр." },
+    { id: "508", line: "lux", code: "№ 508 • MAX LUX", hit: false, name: "Roadster Intense", notes: "Насыщенный древесно-пряный и амбровый мужской аромат повышенной стойкости." },
+    { id: "509", line: "lux", code: "№ 509 • MAX LUX", hit: true, name: "Verdazur", notes: "Кардамон, розовый грейпфрут, ирис, мускатный орех, сухая древесина, мускус, амбра." },
+        { id: "510", line: "lux", code: "№ 510 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Oud Impérial", notes: "Шафран, засахаренный миндаль, уд, тёплая амбра, кожа, сандал • Стойкий унисекс (2–3 дня на одежде)" },
+  { id: "511", line: "lux", code: "№ 511 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Fumée Royale", notes: "Ладан, агарвуд (уд), табак, смолы, чёрный кофе • Мощный дымный мужской (2–3 дня на одежде)" },
+  { id: "512", line: "lux", code: "№ 512 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Élixir Noir", notes: "Чёрный кофе, кардамон, корица, бобы тонка, ваниль, мускус • Сладковато-пряный вечерний (12+ ч)" },
+  { id: "513", line: "lux", code: "№ 513 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Saphir Marin", notes: "Морские ноты, шафран, фиалка, роза, амбра, сандал, уд • Свежий и глубокий мужской (12+ ч)" },
+  { id: "514", line: "lux", code: "№ 514 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Nuit de Cuir", notes: "Грейпфрут, бергамот, мандарин, чёрная смородина, розовый перец, кедр, амбра • Дерзкий вечерний (12+ ч)" },
+  { id: "515", line: "lux", code: "№ 515 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Marbre Noir", notes: "Цитрусы, лист фиалки, ирис, бергамот, кожа, пудровый мускус • Статусный кожаный унисекс (12+ ч)" },
+  { id: "516", line: "lux", code: "№ 516 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Or Blanc", notes: "Белый персик, малина, бергамот, роза, жасмин, уд, сандал, белый мускус • Бархатный удовый унисекс (12+ ч)" },
+
+
+    { id: "301", line: "selective", code: "№ 301 • SELECTIVE", hit: true, name: "Creed — Aventus", notes: "Ананас, бергамот, дымная берёза, дубовый мох, мускус" },
+      { id: "310", line: "selective", code: "№ 310 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Tabac Nomade", notes: "Корица, агарвуд (уд), шафран, мускатный орех, яблоко, табак, пачули, ваниль • Пряный мужской (10–12 ч)" },
+  { id: "311", line: "selective", code: "№ 311 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Ombre Sacrée", notes: "Бергамот, элеми, морские ноты, розмарин, чёрный перец, ладан, пачули, амбра • Древесно-дымный (10–12 ч)" },
+  { id: "312", line: "selective", code: "№ 312 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Velours Ambré", notes: "Ваниль, лаванда, ветивер, тёплая амбра • Плотный стойкий унисекс (10–12 ч)" },
+  { id: "313", line: "selective", code: "№ 313 • SELECTIVE", hit: false, name: "L'ESSENCE DE MAX — Baie d'Amour", notes: "Груша, клубника, малина, жасмин, пион, пачули, белый мускус, ваниль • Романтичный женский (8–10 ч)" },
+
+    { id: "302", line: "selective", code: "№ 302 • SELECTIVE", hit: true, name: "Christian Dior — Sauvage", notes: "Калабрийский бергамот, сычуаньский перец, амброксан, кедр" },
+    { id: "303", line: "selective", code: "№ 303 • SELECTIVE", hit: true, name: "Christian Dior — Fahrenheit", notes: "Кожа, лист фиалки, кедр, мускатный орех, амбра" },
+    { id: "304", line: "selective", code: "№ 304 • SELECTIVE", hit: false, name: "Ex Nihilo — Fleur Narcotique", notes: "Бергамот, личи, персик, пион, древесный мускус" },
+    { id: "305", line: "selective", code: "№ 305 • SELECTIVE", hit: true, name: "Tiziana Terenzi — Kirke", notes: "Маракуйя, персик, груша, мускус, сандал, ваниль" },
+    { id: "306", line: "selective", code: "№ 306 • SELECTIVE", hit: true, name: "Tom Ford — Oud Wood", notes: "Редкий уд, сандал, кардамон, ветивер, бобы тонка" },
+      { id: "307", line: "selective", code: "№ 307 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Tobacco Vanille", notes: "Благородный табачный лист, тёплая ваниль, какао и пряности • Стойкий унисекс" },
+  { id: "308", line: "selective", code: "№ 308 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Eau Fraîche Noir", notes: "Белый лимон, бергамот, карамбола, белый кедр, тархун и амбра • Свежий мужской" },
+  { id: "309", line: "selective", code: "№ 309 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Gold Million Noir", notes: "Красный мандарин, грейпфрут, корица, пряности, кожа и золотая амбра • Стойкий мужской" },
+
+    { id: "107", line: "classic", code: "№ 107", hit: false, name: "Giorgio Armani — Acqua di Giò", notes: "Морские ноты, цитрусы, лёгкий ароматический шлейф" },
+    { id: "108", line: "classic", code: "№ 108", hit: true, name: "Hugo Boss — Boss Bottled", notes: "Яблоко, корица, ваниль, древесные ноты" },
+    { id: "113", line: "classic", code: "№ 113", hit: false, name: "Carolina Herrera — 212 Men", notes: "Зелёные ноты, свежесть, специи, мускус" },
+    { id: "114", line: "classic", code: "№ 114", hit: true, name: "Paco Rabanne — Invictus", notes: "Морской аккорд, грейпфрут, лавровый лист, амбра" },
+    { id: "116", line: "classic", code: "№ 116", hit: false, name: "Dolce & Gabbana — Light Blue Pour Homme", notes: "Средиземноморский цитрус, можжевельник" },
+    { id: "121", line: "classic", code: "№ 121", hit: false, name: "Azzaro — Chrome", notes: "Свежий цитрус, розмарин, белый мускус" },
+    { id: "123", line: "classic", code: "№ 123", hit: false, name: "Chanel — Egoiste Platinum", notes: "Лаванда, розмарин, герань, ветивер" },
+    { id: "124", line: "classic", code: "№ 124", hit: false, name: "Christian Dior — Dior Homme Sport", notes: "Искрящийся цитрус, имбирь, элеми, кедр" },
+    { id: "125", line: "classic", code: "№ 125", hit: false, name: "Paco Rabanne — Black XS", notes: "Лимон, пралине, корица, чёрный кардамон" }
+  ];
+
+  let activeFilter = "all";
+  let selectedSize = {};
+  ITEMS.forEach(item => selectedSize[item.id] = "10 мл");
+  let cart = [];
+
+  function setFilter(cat, btn) {
+    activeFilter = cat;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderCatalog();
+  }
+
+  function pickSize(id, sz) {
+    selectedSize[id] = sz;
+    renderCatalog();
+  }
+
+  function renderCatalog() {
+    const q = document.getElementById("search").value.toLowerCase().trim();
+    const grid = document.getElementById("catalog");
+    grid.innerHTML = "";
+
+    const filtered = ITEMS.filter(item => {
+      const matchCat = activeFilter === "all" || item.line === activeFilter;
+      const matchSearch =
+        !q ||
+        item.name.toLowerCase().includes(q) ||
+        item.code.toLowerCase().includes(q) ||
+        item.notes.toLowerCase().includes(q);
+      return matchCat && matchSearch;
+    });
+
+    filtered.forEach(item => {
+      const priceTable = PRICING[item.line];
+      const curSz = selectedSize[item.id];
+      const curPrice = priceTable[curSz];
+
+      const sizeButtons = Object.keys(priceTable).map(sz => `
+        <div class="size-opt ${curSz === sz ? 'selected' : ''}" onclick="pickSize('${item.id}', '${sz}')">
+          ${sz} • ${priceTable[sz]} ₽
+        </div>
+      `).join("");
+
+      grid.innerHTML += `
+        <div class="card ${item.line === 'lux' ? 'lux' : ''}">
+          <div>
+            <div class="card-top">
+              <span class="num-badge">${item.code}</span>
+              ${item.hit ? '<span class="hit-badge">СТОЙКИЙ ХИТ 🔥</span>' : ''}
+            </div>
+            <h3>${item.name}</h3>
+            <p class="notes">${item.notes}</p>
+          </div>
+          <div>
+            <div class="size-grid">${sizeButtons}</div>
+            <button class="add-btn" onclick="addToCart('${item.id}')">В корзину • ${curPrice} ₽</button>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  function addToCart(id) {
+    const item = ITEMS.find(i => i.id === id);
+    const sz = selectedSize[id];
+    const price = PRICING[item.line][sz];
+    cart.push({ label: `№ ${item.id} (${item.name})`, size: sz, price });
+    updateCart();
+    const t = document.getElementById("toast");
+    t.style.display = "block";
+    setTimeout(() => t.style.display = "none", 1300);
+  }
+
+  function removeCart(idx) {
+    cart.splice(idx, 1);
+    updateCart();
+  }
+
+  function updateCart() {
+    document.getElementById("cart-count").innerText = cart.length;
+    const total = cart.reduce((s, x) => s + x.price, 0);
+    document.getElementById("cart-total").innerText = total + " ₽";
+    document.getElementById("modal-total").innerText = total + " ₽";
+
+    const list = document.getElementById("cart-items");
+    if (cart.length === 0) {
+      list.innerHTML = `<p style="color:var(--muted); font-size:13px;">Корзина пока пуста</p>`;
+    } else {
+      list.innerHTML = cart.map((c, idx) => `
+        <div class="cart-item">
+          <span><strong>${c.label}</strong> — ${c.size}</span>
+          <span style="white-space:nowrap">${c.price} ₽ <button class="rm-btn" onclick="removeCart(${idx})">✕</button></span>
+        </div>
+      `).join("");
+    }
+
+    const text = buildOrderText(total);
+    document.getElementById("wa-link").href = `https://wa.me/971569305804?text=${encodeURIComponent(text)}`;
+document.getElementById("tg-link").href = `https://t.me/+79818962355?text=${encodeURIComponent(text)}`;
+
+
+  }
+
+  function buildOrderText(total) {
+    if (cart.length === 0) return "Здравствуйте! Хочу заказать парфюм в L'ESSENCE DE MAX NOIR.";
+    const lines = cart.map((c, i) => `${i + 1}. ${c.label} (${c.size}) — ${c.price} ₽`).join("\n");
+    return `Здравствуйте! Мой заказ в L'ESSENCE DE MAX NOIR:\n\n${lines}\n\nИтого: ${total} ₽`;
+  }
+
+  function copyOrder() {
+  const total = cart.reduce((s, x) => s + x.price, 0);
+  navigator.clipboard.writeText(buildOrderText(total));
+  showToast("Заказ скопирован! Вставьте его в MAX, Imo или Telegram");
+}
+
+  
+  function toggleModal(show) {
+    document.getElementById("cart-modal").classList.toggle("open", show);
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+
+  let deferredPrompt;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+  } else {
+    document.getElementById("install-modal").classList.add("open");
+  }
+   }
+  renderCatalog();
+  updateCart();
+</script>
+  <footer class="site-footer" style="text-align: center; padding: 24px 16px; border-top: 1px solid #2a2a2a; color: #d4af37; font-family: sans-serif;">
+  <div style="margin-bottom: 16px;">
+    <p style="margin: 0 0 4px 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #999;">
+      Основатель и руководитель проекта
+    </p>
+    <p style="margin: 0; font-size: 1.05rem; font-weight: bold; color: #ffffff;">
+      Мухамметгурбанов Ишангулы Аннабердиевич
+    </p>
+    <p style="margin: 2px 0 0 0; font-size: 0.8rem; color: #aaaaaa;">
+      Muhammetgurbanov Ishanguly Annaberdiyevich • Founder &amp; Manager
+    </p>
+  </div>
+  <div style="margin-bottom: 16px; font-size: 0.95rem; line-height: 1.6;">
+    <div>
+      <strong>Менеджер Max (MAX / Imo / Тел RU):</strong>
+      <a href="tel:+79818962355" style="color: #d4af37; text-decoration: none;">+7 981 896-23-55</a>
+    </div>
+    <div>
+      <strong>WhatsApp (Dubai, UAE):</strong>
+      <a href="https://wa.me" target="_blank" style="color: #d4af37; text-decoration: none;">+971 56 930-58-04</a>
+    </div>
+  </div>
+  <div style="font-size: 0.85rem; color: #888;">
+    Усть-Луга • Кингисепп • Санкт-Петербург<br>
+    © 2026 L'ESSENCE DE MAX NOIR
+  </div>
+</footer>
+
+</body>
+</html>
