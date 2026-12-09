@@ -1,17 +1,21 @@
-const CACHE_NAME = 'max-noir-v3';
+const CACHE_NAME = 'max-noir-v5';
 const urlsToCache = [
-  '/MaxLux-perfumes/',
-  '/MaxLux-perfumes/index.html',
-  '/MaxLux-perfumes/logo.jpg',
-  '/MaxLux-perfumes/10ml.jpg',
-  '/MaxLux-perfumes/20ml.jpg',
-  '/MaxLux-perfumes/50ml.jpg'
+  './',
+  './index.html',
+  './manifest.json',
+  './logo.jpg',
+  './10ml.jpg',
+  './20ml.jpg',
+  './50ml.jpg'
 ];
+
 
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
+    caches.open(CACHE_NAME).then(cache => {
+      return cache.addAll(urlsToCache);
+    })
   );
 });
 
@@ -31,8 +35,14 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   event.respondWith(
-    caches.match(event.request).then(response => {
-      return response || fetch(event.request);
-    })
+    fetch(event.request)
+      .then(response => {
+        const resClone = response.clone();
+        caches.open(CACHE_NAME).then(cache => {
+          cache.put(event.request, resClone);
+        });
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });

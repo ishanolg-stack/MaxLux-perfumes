@@ -272,7 +272,9 @@
       Итого: <span id="modal-total" style="color:var(--gold)">0 ₽</span>
     </div>
     <div class="order-actions">
-      <button class="send-btn btn-copy" onclick="copyOrder()">📋 Скопировать заказ (для MAX / Imo)</button>
+          <button class="send-btn btn-copy" onclick="orderViaApp('max')">💬 Заказать в MAX (+7 981 896-23-55)</button>
+      <button class="send-btn btn-copy" onclick="orderViaApp('imo')">📞 Заказать в Imo (+7 981 896-23-55)</button>
+
       <a class="send-btn btn-tg" id="tg-link" href="#" target="_blank">Отправить в Telegram (+7 981 896-23-55)</a>
       <a class="send-btn btn-wa" id="wa-link" href="#" target="_blank">WhatsApp Dubai (+971 56 930-58-04)</a>
     </div>
@@ -383,30 +385,73 @@
         </div>
       `).join("");
 
-      grid.innerHTML += `
-        <div class="card ${item.line === 'lux' ? 'lux' : ''}">
-                            <div style="position:relative; width:100%; height:180px; border-radius:12px; overflow:hidden; margin-bottom:12px; background:#111;">
-            <img src="${curSz.includes('50') ? '50ml.jpg' : curSz.includes('20') ? '20ml.jpg' : '10ml.jpg'}" style="width:100%; height:100%; object-fit:cover; display:block;">
-            <img src="logo.jpg" style="position:absolute; top:10px; left:10px; width:36px; height:36px; border-radius:8px; object-fit:cover; border:1px solid rgba(212,175,55,0.4);">
+          grid.innerHTML += `
+      <div class="card ${item.line === 'lux' ? 'lux-card' : ''}">
+        <div style="position:relative; width:100%; overflow:hidden; border-radius:12px;">
+          <img src="${curSz.includes('50') ? '50ml.jpg' : curSz.includes('20') ? '20ml.jpg' : '10ml.jpg'}" style="width:100%; display:block; transform:scale(1.18); transform-origin:center center;">
+                               <div style="
+            position: absolute;
+            top: ${curSz.includes('50') ? '33.5%' : curSz.includes('20') ? '30%' : '39%'};
+            left: ${curSz.includes('50') ? '47.5%' : curSz.includes('20') ? '51.5%' : '50%'};
+            transform: translateX(-50%);
+            width: ${curSz.includes('50') ? '29%' : curSz.includes('20') ? '31%' : '18.5%'};
+            height: ${curSz.includes('50') ? '42%' : curSz.includes('20') ? '57%' : '47%'};
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3px 2px;
+            background: #0e0d0b;
+            border: 1px solid rgba(212, 175, 55, 0.7);
+            text-align: center;
+            box-sizing: border-box;
+            overflow: hidden;
+            pointer-events: none;
+          ">
+            <svg viewBox="0 0 100 88" style="width:${curSz.includes('50') ? '24px' : curSz.includes('20') ? '24px' : '15px'}; height:${curSz.includes('50') ? '21px' : curSz.includes('20') ? '21px' : '13px'}; margin-bottom:2px;">
+              <defs>
+                <linearGradient id="maxGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f3d689"/>
+                  <stop offset="50%" stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#9e7625"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 78 L12 12 L50 50 L88 12 L88 78 L63 71 L71 61 L64 49" fill="none" stroke="url(#maxGold)" stroke-width="5.5" stroke-linejoin="miter"/>
+              <path d="M12 78 L37 71 L29 61 L36 49" fill="none" stroke="url(#maxGold)" stroke-width="5.5" stroke-linejoin="miter"/>
+              <path d="M22 35 L50 63 L78 35" fill="none" stroke="url(#maxGold)" stroke-width="5.5" stroke-linecap="square"/>
+            </svg>
+            <div style="font-size:${curSz.includes('50') ? '5.5px' : curSz.includes('20') ? '5.5px' : '6px'}; transform:${curSz.includes('10') ? 'scale(0.54)' : 'none'}; letter-spacing:0.3px; color:#d4af37; text-transform:uppercase; white-space:nowrap;">L'ESSENCE DE MAX</div>
+            <div style="font-size:${curSz.includes('50') ? '9.5px' : curSz.includes('20') ? '9.5px' : '6px'}; font-weight:700; color:#ffffff; margin:3px 0; line-height:1.15;">${item.name}</div>
+            <div style="font-size:${curSz.includes('50') ? '7px' : curSz.includes('20') ? '7px' : '5px'}; color:#cccccc;">${curSz}</div>
           </div>
 
 
-          <div>
-            <div class="card-top">
-              <span class="num-badge">${item.code}</span>
-              ${item.hit ? '<span class="hit-badge">СТОЙКИЙ ХИТ 🔥</span>' : ''}
-            </div>
-            <h3>${item.name}</h3>
-            <p class="notes">${item.notes}</p>
+
+
+
+
+
+
+
+                       
           </div>
-          <div>
-            <div class="size-grid">${sizeButtons}</div>
-            <button class="add-btn" onclick="addToCart('${item.id}')">В корзину • ${curPrice} ₽</button>
-          </div>
+
         </div>
-      `;
-    });
-  }
+
+        <div>
+          <div class="card-top">
+            <span class="num-badge">${item.code}</span>
+            ${item.hit ? '<span class="hit-badge">СТОЙКИЙ ХИТ 🔥</span>' : ''}
+          </div>
+          <h3>${item.name}</h3>
+          <p class="notes">${item.notes}</p>
+          <div class="size-grid">${sizeButtons}</div>
+          <button class="add-btn" onclick="addToCart('${item.id}')">В корзину • ${curPrice} ₽</button>
+        </div>
+      </div>
+    `;
+  });
+}
 
   function addToCart(id) {
     const item = ITEMS.find(i => i.id === id);
@@ -453,15 +498,28 @@ document.getElementById("tg-link").href = `https://t.me/+79818962355?text=${enco
     if (cart.length === 0) return "Здравствуйте! Хочу заказать парфюм в L'ESSENCE DE MAX NOIR.";
     const lines = cart.map((c, i) => `${i + 1}. ${c.label} (${c.size}) — ${c.price} ₽`).join("\n");
     return `Здравствуйте! Мой заказ в L'ESSENCE DE MAX NOIR:\n\n${lines}\n\nИтого: ${total} ₽`;
+    }
+  
+  function orderViaApp(app) {
+    const total = cart.reduce((s, x) => s + x.price, 0);
+    const text = buildOrderText(total);
+    const el = document.createElement("textarea");
+    el.value = text;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand("copy");
+    document.body.removeChild(el);
+    const t = document.getElementById("toast");
+    if (t) {
+      t.textContent = "Заказ скопирован! Вставьте в чат";
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3500);
+    }
+    setTimeout(() => {
+      window.location.href = app === "max" ? "max://" : "imo://";
+    }, 600);
   }
 
-  function copyOrder() {
-  const total = cart.reduce((s, x) => s + x.price, 0);
-  navigator.clipboard.writeText(buildOrderText(total));
-  showToast("Заказ скопирован! Вставьте его в MAX, Imo или Telegram");
-}
-
-  
   function toggleModal(show) {
     document.getElementById("cart-modal").classList.toggle("open", show);
   }
@@ -482,7 +540,9 @@ document.getElementById("tg-link").href = `https://t.me/+79818962355?text=${enco
     document.getElementById("install-modal").classList.add("open");
   }
    }
-  renderCatalog();
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.getRegistrations().then(r => r.forEach(x => x.unregister())); }
+if ('caches' in window) { caches.keys().then(k => k.forEach(c => caches.delete(c))); }
+renderCatalog(); 
   updateCart();
 </script>
   <footer class="site-footer" style="text-align: center; padding: 24px 16px; border-top: 1px solid #2a2a2a; color: #d4af37; font-family: sans-serif;">
@@ -496,7 +556,7 @@ document.getElementById("tg-link").href = `https://t.me/+79818962355?text=${enco
     <p style="margin: 2px 0 0 0; font-size: 0.8rem; color: #aaaaaa;">
       Muhammetgurbanov Ishanguly Annaberdiyevich • Founder &amp; Manager
     </p>
-  </div>
+  </div>>
   <div style="margin-bottom: 16px; font-size: 0.95rem; line-height: 1.6;">
     <div>
       <strong>Менеджер Max (MAX / Imo / Тел RU):</strong>
