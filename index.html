@@ -335,8 +335,9 @@
     { id: "123", line: "classic", code: "№ 123", hit: false, name: "Chanel — Egoiste Platinum", notes: "Лаванда, розмарин, герань, ветивер" },
     { id: "124", line: "classic", code: "№ 124", hit: false, name: "Christian Dior — Dior Homme Sport", notes: "Искрящийся цитрус, имбирь, элеми, кедр" },
     { id: "125", line: "classic", code: "№ 125", hit: false, name: "Paco Rabanne — Black XS", notes: "Лимон, пралине, корица, чёрный кардамон" },
-   { id: "126", line: "classic", code: "№ 126 • MAX — Classic I", notes: "Зелёное яблоко, туя, хвоя сосны, жасмин, кедр, белый мускус, ветивер, пачули, Molecule 02" },
-  { id: "127", line: "classic", code: "№ 127 • MAX — Classic II", notes: "Белый лимон, бергамот, карамбола, кардамон, зелёное яблоко, туя, кедр, хвоя сосны, мускатный шалфей, чёрный перец, жасмин, мускус, амбра, ветивер, масло Hayati, Molecule 02" },
+      { id: "126", line: "classic", code: "№ 126", name: "MAX — Classic I", notes: "Зелёное яблоко, туя, хвоя сосны, жасмин, кедр, белый мускус, ветивер, пачули, Molecule 02" },
+  { id: "127", line: "classic", code: "№ 127", name: "MAX — Classic II", notes: "Белый лимон, бергамот, карамбола, кардамон, зелёное яблоко, туя, кедр, хвоя сосны, мускатный шалфей, чёрный перец, жасмин, мускус, амбра, ветивер, масло Hayati, Molecule 02" },
+
  ];
 
   let activeFilter = "all";
@@ -384,6 +385,12 @@
 
       grid.innerHTML += `
         <div class="card ${item.line === 'lux' ? 'lux' : ''}">
+                            <div style="position:relative; width:100%; height:180px; border-radius:12px; overflow:hidden; margin-bottom:12px; background:#111;">
+            <img src="${curSz.includes('50') ? '50ml.jpg' : curSz.includes('20') ? '20ml.jpg' : '10ml.jpg'}" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <img src="logo.jpg" style="position:absolute; top:10px; left:10px; width:36px; height:36px; border-radius:8px; object-fit:cover; border:1px solid rgba(212,175,55,0.4);">
+          </div>
+
+
           <div>
             <div class="card-top">
               <span class="num-badge">${item.code}</span>

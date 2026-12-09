@@ -1,10 +1,12 @@
-const CACHE_NAME = 'max-noir-v2';
+const CACHE_NAME = 'max-noir-v3';
 const urlsToCache = [
   '/MaxLux-perfumes/',
   '/MaxLux-perfumes/index.html',
-  '/MaxLux-perfumes/logo.jpg'
+  '/MaxLux-perfumes/logo.jpg',
+  '/MaxLux-perfumes/10ml.jpg',
+  '/MaxLux-perfumes/20ml.jpg',
+  '/MaxLux-perfumes/50ml.jpg'
 ];
-
 
 self.addEventListener('install', event => {
   self.skipWaiting();
