@@ -499,8 +499,7 @@ document.getElementById("tg-link").href = `https://t.me/+79818962355?text=${enco
     const lines = cart.map((c, i) => `${i + 1}. ${c.label} (${c.size}) — ${c.price} ₽`).join("\n");
     return `Здравствуйте! Мой заказ в L'ESSENCE DE MAX NOIR:\n\n${lines}\n\nИтого: ${total} ₽`;
     }
-  
-  function orderViaApp(app) {
+    function orderViaApp(app) {
     const total = cart.reduce((s, x) => s + x.price, 0);
     const text = buildOrderText(total);
     const el = document.createElement("textarea");
@@ -515,12 +514,13 @@ document.getElementById("tg-link").href = `https://t.me/+79818962355?text=${enco
       t.style.display = "block";
       setTimeout(() => { t.style.display = "none"; }, 3500);
     }
-    setTimeout(() => {
-      window.location.href = app === "max" ? "https://max.ru/u/f9LHodD0cOJ4r5ctw9fGd2vaDnLZ-QzHIMOljRcJbmOzQMyUde9q3pKpkxc : "imo://";
-    }, 600);
+    const url = app === "max"
+      ? "https://max.ru/u/f9LHodD0cOJ4r5ctw9fGd2vaDnLZ-QzHIMOljRcJbmOzQMyUde9q3pKpkxc"
+      : "imo://";
+    setTimeout(() => { window.location.href = url; }, 600);
   }
+function toggleModal(show) {
 
-  function toggleModal(show) {
     document.getElementById("cart-modal").classList.toggle("open", show);
   }
   if ('serviceWorker' in navigator) {
