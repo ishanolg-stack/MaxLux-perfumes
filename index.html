@@ -212,10 +212,10 @@
 </div>
 
 <div class="filters">
-  <button class="filter-btn active" onclick="setFilter('all', this)">Все ароматы (31)</button>
-  <button class="filter-btn" onclick="setFilter('lux', this)">1. MAX LUX ✨ № 501–516 (16)</button>
-  <button class="filter-btn" onclick="setFilter('selective', this)">2. SELECTIVE № 301–306 (6)</button>
-  <button class="filter-btn" onclick="setFilter('classic', this)">3. Классика № 107–125 (9)</button>
+  <button class="filter-btn active" onclick="setFilter('all', this)">Все ароматы (68)</button>
+  <button class="filter-btn" onclick="setFilter('lux', this)">1. MAX LUX ✨ № 501–527 (27)</button>
+  <button class="filter-btn" onclick="setFilter('selective', this)">2. SELECTIVE № 301–320 (19)</button>
+  <button class="filter-btn" onclick="setFilter('classic', this)">3. Классика № 107–139 (22)</button>
 </div>
 
 <div class="container">
@@ -295,6 +295,7 @@
     
 
   const ITEMS = [
+    // ================= 1. MAX LUX (№ 501–526 • 26 ароматов) =================
     { id: "501", line: "lux", code: "№ 501 • MAX LUX", hit: true, name: "Infinity Silver", notes: "Калабрийский бергамот, сычуаньский перец, лаванда, папуасская ваниль, амброксан. (10–12+ ч)" },
     { id: "502", line: "lux", code: "№ 502 • MAX LUX", hit: true, name: "Infinity Intense", notes: "Цитрусы, травы, лаванда, шалфей, герань, насыщенная древесная база. (8–10 ч)" },
     { id: "503", line: "lux", code: "№ 503 • MAX LUX", hit: true, name: "D'Amour Hot", notes: "Трубочный табак, колумбийский кофе, ваниль, бобы тонка, какао, пачули, амбра. (12+ ч)" },
@@ -304,43 +305,71 @@
     { id: "507", line: "lux", code: "№ 507 • MAX LUX", hit: false, name: "Chrome", notes: "Бергамот, берёза, ирис, перец, амбра, чай, ветивер, дубовый мох, кедр." },
     { id: "508", line: "lux", code: "№ 508 • MAX LUX", hit: false, name: "Roadster Intense", notes: "Насыщенный древесно-пряный и амбровый мужской аромат повышенной стойкости." },
     { id: "509", line: "lux", code: "№ 509 • MAX LUX", hit: true, name: "Verdazur", notes: "Кардамон, розовый грейпфрут, ирис, мускатный орех, сухая древесина, мускус, амбра." },
-        { id: "510", line: "lux", code: "№ 510 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Oud Impérial", notes: "Шафран, засахаренный миндаль, уд, тёплая амбра, кожа, сандал • Стойкий унисекс (2–3 дня на одежде)" },
-  { id: "511", line: "lux", code: "№ 511 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Fumée Royale", notes: "Ладан, агарвуд (уд), табак, смолы, чёрный кофе • Мощный дымный мужской (2–3 дня на одежде)" },
-  { id: "512", line: "lux", code: "№ 512 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Élixir Noir", notes: "Чёрный кофе, кардамон, корица, бобы тонка, ваниль, мускус • Сладковато-пряный вечерний (12+ ч)" },
-  { id: "513", line: "lux", code: "№ 513 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Saphir Marin", notes: "Морские ноты, шафран, фиалка, роза, амбра, сандал, уд • Свежий и глубокий мужской (12+ ч)" },
-  { id: "514", line: "lux", code: "№ 514 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Nuit de Cuir", notes: "Грейпфрут, бергамот, мандарин, чёрная смородина, розовый перец, кедр, амбра • Дерзкий вечерний (12+ ч)" },
-  { id: "515", line: "lux", code: "№ 515 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Marbre Noir", notes: "Цитрусы, лист фиалки, ирис, бергамот, кожа, пудровый мускус • Статусный кожаный унисекс (12+ ч)" },
-  { id: "516", line: "lux", code: "№ 516 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Or Blanc", notes: "Белый персик, малина, бергамот, роза, жасмин, уд, сандал, белый мускус • Бархатный удовый унисекс (12+ ч)" },
-  
+    { id: "510", line: "lux", code: "№ 510 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Oud Impérial", notes: "Шафран, засахаренный миндаль, уд, тёплая амбра, кожа, сандал • Стойкий унисекс (2–3 дня на одежде)" },
+    { id: "511", line: "lux", code: "№ 511 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Fumée Royale", notes: "Ладан, агарвуд (уд), табак, смолы, чёрный кофе • Мощный дымный мужской (2–3 дня на одежде)" },
+    { id: "512", line: "lux", code: "№ 512 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Élixir Noir", notes: "Чёрный кофе, кардамон, корица, бобы тонка, ваниль, мускус • Сладковато-пряный вечерний (12+ ч)" },
+    { id: "513", line: "lux", code: "№ 513 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Saphir Marin", notes: "Морские ноты, шафран, фиалка, роза, амбра, сандал, уд • Свежий и глубокий мужской (12+ ч)" },
+    { id: "514", line: "lux", code: "№ 514 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Nuit de Cuir", notes: "Грейпфрут, бергамот, мандарин, чёрная смородина, розовый перец, кедр, амбра • Дерзкий вечерний (12+ ч)" },
+    { id: "515", line: "lux", code: "№ 515 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Marbre Noir", notes: "Цитрусы, лист фиалки, ирис, бергамот, кожа, пудровый мускус • Статусный кожаный унисекс (12+ ч)" },
+    { id: "516", line: "lux", code: "№ 516 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Or Blanc", notes: "Белый персик, малина, бергамот, роза, жасмин, уд, сандал, белый мускус • Бархатный удовый унисекс (12+ ч)" },
+    { id: "517", line: "lux", code: "№ 517 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Égoïste Platinum", notes: "Лаванда, розмарин, герань, шалфей, кедр, ветивер • Статусный мужской (12+ ч)" },
+    { id: "518", line: "lux", code: "№ 518 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Fahrenheit", notes: "Кожа, лист фиалки, кедр, мускатный орех, амбра • Глубокий мужской (12+ ч)" },
+    { id: "519", line: "lux", code: "№ 519 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Chocolat Blanc", notes: "Белый шоколад, ваниль, сливки, какао, мускус • Нежный гурманский женский (12+ ч)" },
+    { id: "520", line: "lux", code: "№ 520 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Molécule Mandarine", notes: "Сочный мандарин, молекула Iso E Super, древесно-амбровый шлейф • Свежий унисекс (12+ ч)" },
+    { id: "521", line: "lux", code: "№ 521 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Part des Anges", notes: "Коньяк, корица, дубовая бочка, бобы тонка, пралине, ваниль • Тёплый гурманский унисекс (12+ ч)" },
+    { id: "522", line: "lux", code: "№ 522 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Fleur & Molécule", notes: "Личи, персик, пион, бергамот, амброксан, древесный мускус • Яркий шлейфовый унисекс (12+ ч)" },
+    { id: "523", line: "lux", code: "№ 523 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Symphonie", notes: "Грейпфрут, бергамот, имбирь, лёгкие цитрусово-мускусные ноты • Свежий элитный унисекс (12+ ч)" },
+    { id: "524", line: "lux", code: "№ 524 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Bal d'Afrique", notes: "Бархатцы, лимон, бергамот, чёрная смородина, фиалка, ветивер, кедр • Тёплый древесный унисекс (12+ ч)" },
+    { id: "525", line: "lux", code: "№ 525 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Talisman Bleu", notes: "Груша, бергамот, мандарин, имбирь, флердоранж, амброфикс, мускус • Стойкий унисекс (12+ ч)" },
+    { id: "526", line: "lux", code: "№ 526 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Gaba", notes: "Мандарин, апельсин, османтус, жасмин, амброксан, мускус, древесные ноты • Эффектный унисекс (12+ ч)" },
+    { id: "527", line: "lux", code: "№ 527 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Ganymède (Lux)", notes: "Мандарин, шафран, фиалка, бессмертник, замша, минеральные ноты • Концентрированный унисекс (12+ ч)" },
 
+    // ================= 2. SELECTIVE (№ 301–320 • 19 ароматов) =================
     { id: "301", line: "selective", code: "№ 301 • SELECTIVE", hit: true, name: "Creed — Aventus", notes: "Ананас, бергамот, дымная берёза, дубовый мох, мускус" },
-      { id: "310", line: "selective", code: "№ 310 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Tabac Nomade", notes: "Корица, агарвуд (уд), шафран, мускатный орех, яблоко, табак, пачули, ваниль • Пряный мужской (10–12 ч)" },
-  { id: "311", line: "selective", code: "№ 311 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Ombre Sacrée", notes: "Бергамот, элеми, морские ноты, розмарин, чёрный перец, ладан, пачули, амбра • Древесно-дымный (10–12 ч)" },
-  { id: "312", line: "selective", code: "№ 312 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Velours Ambré", notes: "Ваниль, лаванда, ветивер, тёплая амбра • Плотный стойкий унисекс (10–12 ч)" },
-  { id: "313", line: "selective", code: "№ 313 • SELECTIVE", hit: false, name: "L'ESSENCE DE MAX — Baie d'Amour", notes: "Груша, клубника, малина, жасмин, пион, пачули, белый мускус, ваниль • Романтичный женский (8–10 ч)" },
-
     { id: "302", line: "selective", code: "№ 302 • SELECTIVE", hit: true, name: "Christian Dior — Sauvage", notes: "Калабрийский бергамот, сычуаньский перец, амброксан, кедр" },
-    { id: "303", line: "selective", code: "№ 303 • SELECTIVE", hit: true, name: "Christian Dior — Fahrenheit", notes: "Кожа, лист фиалки, кедр, мускатный орех, амбра" },
     { id: "304", line: "selective", code: "№ 304 • SELECTIVE", hit: false, name: "Ex Nihilo — Fleur Narcotique", notes: "Бергамот, личи, персик, пион, древесный мускус" },
     { id: "305", line: "selective", code: "№ 305 • SELECTIVE", hit: true, name: "Tiziana Terenzi — Kirke", notes: "Маракуйя, персик, груша, мускус, сандал, ваниль" },
     { id: "306", line: "selective", code: "№ 306 • SELECTIVE", hit: true, name: "Tom Ford — Oud Wood", notes: "Редкий уд, сандал, кардамон, ветивер, бобы тонка" },
-      { id: "307", line: "selective", code: "№ 307 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Tobacco Vanille", notes: "Благородный табачный лист, тёплая ваниль, какао и пряности • Стойкий унисекс" },
-  { id: "308", line: "selective", code: "№ 308 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Eau Fraîche Noir", notes: "Белый лимон, бергамот, карамбола, белый кедр, тархун и амбра • Свежий мужской" },
-  { id: "309", line: "selective", code: "№ 309 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Gold Million Noir", notes: "Красный мандарин, грейпфрут, корица, пряности, кожа и золотая амбра • Стойкий мужской" },
+    { id: "307", line: "selective", code: "№ 307 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Tobacco Vanille", notes: "Благородный табачный лист, тёплая ваниль, какао и пряности • Стойкий унисекс" },
+    { id: "308", line: "selective", code: "№ 308 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Eau Fraîche Noir", notes: "Белый лимон, бергамот, карамбола, белый кедр, тархун и амбра • Свежий мужской" },
+    { id: "309", line: "selective", code: "№ 309 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Gold Million Noir", notes: "Красный мандарин, грейпфрут, корица, пряности, кожа и золотая амбра • Стойкий мужской" },
+    { id: "310", line: "selective", code: "№ 310 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Tabac Nomade", notes: "Корица, агарвуд (уд), шафран, мускатный орех, яблоко, табак, пачули, ваниль • Пряный мужской (10–12 ч)" },
+    { id: "311", line: "selective", code: "№ 311 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Ombre Sacrée", notes: "Бергамот, элеми, морские ноты, розмарин, чёрный перец, ладан, пачули, амбра • Древесно-дымный (10–12 ч)" },
+    { id: "312", line: "selective", code: "№ 312 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Velours Ambré", notes: "Ваниль, лаванда, ветивер, тёплая амбра • Плотный стойкий унисекс (10–12 ч)" },
+    { id: "313", line: "selective", code: "№ 313 • SELECTIVE", hit: false, name: "L'ESSENCE DE MAX — Baie d'Amour", notes: "Груша, клубника, малина, жасмин, пион, пачули, белый мускус, ваниль • Романтичный женский (8–10 ч)" },
+    { id: "314", line: "selective", code: "№ 314 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Intrigue Fatale", notes: "Османтус, белый чай, сандал, цветок апельсина, ваниль, кашмеран • Чувственный женский (10–12 ч)" },
+    { id: "315", line: "selective", code: "№ 315 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Eau Tzigane", notes: "Бергамот, лимон, можжевельник, сосновые иголки, ладан, ваниль, сандал • Стойкий унисекс (10–12 ч)" },
+    { id: "316", line: "selective", code: "№ 316 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — L'Impératrice", notes: "Киви, ревень, розовый перец, арбуз, жасмин, лимонное дерево, мускус • Сочный женский (8–10 ч)" },
+    { id: "317", line: "selective", code: "№ 317 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Bois Impérial", notes: "Тайский базилик, сычуаньский перец, ветивер, акигалавуд, пачули, амброфикс • Шлейфовый унисекс (10–12 ч)" },
+    { id: "318", line: "selective", code: "№ 318 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Opium Noir", notes: "Груша, розовый перец, чёрный кофе, жасмин, ваниль, пачули, кедр • Сладкий вечерний женский (10–12 ч)" },
+    { id: "319", line: "selective", code: "№ 319 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Guidance", notes: "Груша, лесной орех, олибанум, роза, османтус, шафран, сандал, ваниль • Статусный женский (10–12 ч)" },
+    { id: "320", line: "selective", code: "№ 320 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Allure Sport", notes: "Апельсин, морские ноты, альдегиды, нероли, кедр, белый мускус, бобы тонка • Свежий мужской (10–12 ч)" },
 
+    // ================= 3. КЛАССИКА (№ 107–139 • 22 аромата) =================
     { id: "107", line: "classic", code: "№ 107", hit: false, name: "Giorgio Armani — Acqua di Giò", notes: "Морские ноты, цитрусы, лёгкий ароматический шлейф" },
     { id: "108", line: "classic", code: "№ 108", hit: true, name: "Hugo Boss — Boss Bottled", notes: "Яблоко, корица, ваниль, древесные ноты" },
     { id: "113", line: "classic", code: "№ 113", hit: false, name: "Carolina Herrera — 212 Men", notes: "Зелёные ноты, свежесть, специи, мускус" },
     { id: "114", line: "classic", code: "№ 114", hit: true, name: "Paco Rabanne — Invictus", notes: "Морской аккорд, грейпфрут, лавровый лист, амбра" },
     { id: "116", line: "classic", code: "№ 116", hit: false, name: "Dolce & Gabbana — Light Blue Pour Homme", notes: "Средиземноморский цитрус, можжевельник" },
     { id: "121", line: "classic", code: "№ 121", hit: false, name: "Azzaro — Chrome", notes: "Свежий цитрус, розмарин, белый мускус" },
-    { id: "123", line: "classic", code: "№ 123", hit: false, name: "Chanel — Egoiste Platinum", notes: "Лаванда, розмарин, герань, ветивер" },
     { id: "124", line: "classic", code: "№ 124", hit: false, name: "Christian Dior — Dior Homme Sport", notes: "Искрящийся цитрус, имбирь, элеми, кедр" },
     { id: "125", line: "classic", code: "№ 125", hit: false, name: "Paco Rabanne — Black XS", notes: "Лимон, пралине, корица, чёрный кардамон" },
-      { id: "126", line: "classic", code: "№ 126", name: "MAX — Classic I", notes: "Зелёное яблоко, туя, хвоя сосны, жасмин, кедр, белый мускус, ветивер, пачули, Molecule 02" },
-  { id: "127", line: "classic", code: "№ 127", name: "MAX — Classic II", notes: "Белый лимон, бергамот, карамбола, кардамон, зелёное яблоко, туя, кедр, хвоя сосны, мускатный шалфей, чёрный перец, жасмин, мускус, амбра, ветивер, масло Hayati, Molecule 02" },
+    { id: "126", line: "classic", code: "№ 126", hit: false, name: "MAX — Classic I", notes: "Зелёное яблоко, туя, хвоя сосны, жасмин, кедр, белый мускус, ветивер, пачули, Molecule 02" },
+    { id: "127", line: "classic", code: "№ 127", hit: false, name: "MAX — Classic II", notes: "Белый лимон, бергамот, карамбола, кардамон, зелёное яблоко, туя, кедр, хвоя сосны, мускатный шалфей, чёрный перец, жасмин, мускус, амбра, ветивер, масло Hayati, Molecule 02" },
+    { id: "128", line: "classic", code: "№ 128", hit: true, name: "L'ESSENCE DE MAX — Tabac Vanille (Classique)", notes: "Лист табака, сладкая ваниль, какао, сухофрукты и тёплые специи • Унисекс" },
+    { id: "129", line: "classic", code: "№ 129", hit: true, name: "L'ESSENCE DE MAX — Ganymède", notes: "Мандарин, шафран, фиалка, бессмертник, замша, минеральные ноты • Унисекс" },
+    { id: "130", line: "classic", code: "№ 130", hit: true, name: "L'ESSENCE DE MAX — Musc & Rose", notes: "Непальская роза, жасмин, белый мускус, амбра • Стойкий женский" },
+    { id: "131", line: "classic", code: "№ 131", hit: false, name: "L'ESSENCE DE MAX — Uomo", notes: "Бергамот, фужерные травы, лаванда, кедр, амбра • Мужской" },
+    { id: "132", line: "classic", code: "№ 132", hit: true, name: "L'ESSENCE DE MAX — Afghan Noir", notes: "Зелёные ноты, смолы, древесина, табак, ладан, кофе, уд • Насыщенный унисекс" },
+    { id: "133", line: "classic", code: "№ 133", hit: true, name: "L'ESSENCE DE MAX — L'Imagination", notes: "Цитрон, калабрийский бергамот, сицилийский апельсин, нероли, имбирь, чёрный чай, амброксан • Унисекс" },
+    { id: "134", line: "classic", code: "№ 134", hit: true, name: "L'ESSENCE DE MAX — Éros", notes: "Мята, зелёное яблоко, лимон, бобы тонка, амброксан, герань, ваниль • Мужской" },
+    { id: "135", line: "classic", code: "№ 135", hit: true, name: "L'ESSENCE DE MAX — Yara & Rouge", notes: "Орхидея, гелиотроп, тропические фрукты, шафран, жасмин, карамельная амбра • Женский / Унисекс" },
+    { id: "136", line: "classic", code: "№ 136", hit: true, name: "L'ESSENCE DE MAX — Gourmand Chocolat", notes: "Горький шоколад, какао, ваниль, выпечка, сухофрукты, бобы тонка • Унисекс" },
+    { id: "137", line: "classic", code: "№ 137", hit: true, name: "L'ESSENCE DE MAX — Cerise Perdue", notes: "Спелая вишня, горький миндаль, ликёр, турецкая роза, жасмин, бобы тонка • Женский / Унисекс" },
+    { id: "138", line: "classic", code: "№ 138", hit: true, name: "L'ESSENCE DE MAX — Tigre", notes: "Сочный грейпфрут, имбирь, амбретта, амброксан, ветивер, мускус • Мужской" },
+    { id: "139", line: "classic", code: "№ 139", hit: true, name: "L'ESSENCE DE MAX — L'Homme Adventure", notes: "Цитрусы, пряные специи, благородная древесина, амбра • Мужской" }
+];
 
- ];
 
   let activeFilter = "all";
   let selectedSize = {};
