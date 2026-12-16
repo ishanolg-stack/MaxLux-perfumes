@@ -1,430 +1,668 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vepaly-Online Education Center | Vepaly KEY</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b0e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="L'ESSENCE DE MAX NOIR" />
+  <link rel="icon" type="image/png" href="logo.jpg" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
+  <title>Max Parfum | Max Perfume Noir — Duhi, Parfüm & Smell Catalog (L'ESSENCE DE MAX NOIR)</title>
+<link rel="manifest" href="manifest.json">
+<meta name="description" content="Max Parfum (Max Perfume Noir / Макс Парфюм / Max Lux) — official catalog of long-lasting perfumes, duhi, parfüm, and luxury smells. Men's, women's, and unisex fragrances (10ml, 20ml, 50ml).">
+<meta name="keywords" content="Max, Max parfum, Max perfume, Max Perfume Noir, Max Lux, parfüm, duhi, духи, парфюм, макс духи, макс парфюм, smell, smells, good smell, fragrance, fragrances, luxury perfume, Dubai perfume, дубайские духи, стойкие духи, масляные духи, L'ESSENCE DE MAX NOIR, отливанты, парфюмерия">
+
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    :root {
+      --bg: #0b0b0e;
+      --card: #15151b;
+      --card-border: #262630;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text: #f4f4f6;
+      --muted: #9ca3af;
     }
-    body {
-      background-color: #0b1120;
-      color: #f8fafc;
-      line-height: 1.5;
-      padding: 16px 16px 95px 16px;
-    }
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 95px; }
+
     header {
-      background: linear-gradient(135deg, #131c2e 0%, #1e293b 100%);
-      border: 1px solid #263554;
-      border-radius: 14px;
-      padding: 22px 18px;
-      margin-bottom: 24px;
+      background: linear-gradient(180deg, #1b1b22 0%, #0b0b0e 100%);
+      border-bottom: 1px solid var(--card-border);
+      padding: 22px 14px 18px;
       text-align: center;
     }
-    header h1 {
-      font-size: 22px;
-      color: #38bdf8;
-      margin-bottom: 6px;
-      letter-spacing: 0.5px;
+    .logo-wrap {
+      margin: 0 auto 10px;
+      width: 112px;
+      height: 112px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      background: #1a1a1a;
     }
-    header p {
-      font-size: 14px;
-      color: #cbd5e1;
-    }
-    .section-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin: 26px 0 14px 0;
-      padding-left: 12px;
-      border-left: 4px solid #38bdf8;
-      color: #ffffff;
-    }
-    .course-card {
-      background-color: #131c2e;
-      border: 1px solid #1e2d4a;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-    .course-card img {
-      width: 88px;
-      height: 122px;
-      object-fit: cover;
-      border-radius: 8px;
-      flex-shrink: 0;
-      border: 1px solid #2b3f66;
-      background-color: #1e293b;
-    }
-    .course-info {
-      flex: 1;
-    }
-    .course-level {
-      color: #38bdf8;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 3px;
-    }
-    .course-title {
-      color: #ffffff;
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-    .course-desc {
-      color: #cbd5e1;
-      font-size: 13.5px;
-      line-height: 1.45;
-    }
-    .test-card, .contact-card {
-      background-color: #131c2e;
-      border: 1px solid #1e2d4a;
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0 16px 0;
-    }
-    .badge {
-      background-color: #1e293b;
-      color: #e2e8f0;
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 6px;
-      border: 1px solid #334155;
-    }
-    .btn {
-      display: block;
+    .logo-wrap img {
       width: 100%;
-      text-align: center;
-      background-color: #38bdf8;
-      color: #0f172a;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    header h1 { font-size: 23px; letter-spacing: 1.5px; color: #fff; }
+    header .sub-noir { font-size: 12px; letter-spacing: 4px; color: var(--gold); margin-top: 2px; font-weight: 600; }
+    header p { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.45; max-width: 620px; margin-inline: auto; }
+
+    .install-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 12px;
       font-weight: 700;
-      font-size: 15px;
-      padding: 12px;
+      cursor: pointer;
+    }
+
+    .search-wrap { max-width: 920px; margin: 12px auto 0; padding: 0 14px; }
+    .search-input {
+      width: 100%;
+      background: #15151b;
+      border: 1px solid var(--card-border);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 11, 14, 0.96);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--gold); color: #000; font-weight: 700; border-color: var(--gold); }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 14px; }
+    .tier-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      background: #14141a;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 12px;
+    }
+    .tier-table th, .tier-table td { padding: 9px 10px; border-bottom: 1px solid var(--card-border); text-align: left; }
+    .tier-table th { color: var(--gold); background: #1a1a22; }
+    .tier-table td strong { color: #fff; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 13px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card.lux { border-color: rgba(212, 175, 55, 0.45); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .num-badge { font-size: 11.5px; font-weight: 700; color: var(--gold); background: var(--gold-soft); padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
+    .hit-badge { font-size: 10px; font-weight: 700; color: #000; background: var(--gold); padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
+    .card h3 { font-size: 16px; color: #fff; margin-top: 8px; line-height: 1.3; }
+    .notes { font-size: 12px; color: var(--muted); margin: 8px 0 12px; line-height: 1.4; }
+
+    .size-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 11px; }
+    .size-opt {
+      background: #1e1e26;
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 7px 4px;
       border-radius: 8px;
-      text-decoration: none;
-      border: none;
+      font-size: 11.5px;
+      text-align: center;
+      cursor: pointer;
     }
-    .contact-item {
-      margin-bottom: 10px;
-      font-size: 14.5px;
-      color: #e2e8f0;
+    .size-opt.selected { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); font-weight: 700; }
+
+    .add-btn { width: 100%; background: var(--gold); color: #000; border: none; padding: 10px; border-radius: 9px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+    .add-btn:active { transform: scale(0.98); }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #181820;
+      border-top: 1px solid var(--gold);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
     }
-    .contact-item strong {
-      color: #38bdf8;
-    }
+    .cart-info { font-size: 13.5px; }
+    .cart-info strong { color: var(--gold); font-size: 16px; }
+    .open-cart-btn { background: var(--gold); color: #000; border: none; padding: 10px 18px; border-radius: 9px; font-weight: 700; font-size: 14px; cursor: pointer; }
+
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82); z-index: 30; align-items: flex-end; justify-content: center; }
+    .modal.open { display: flex; }
+    .modal-box { background: #15151b; width: 100%; max-width: 520px; border-radius: 18px 18px 0 0; padding: 20px; max-height: 86vh; overflow-y: auto; border-top: 1px solid var(--gold); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 22px; cursor: pointer; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--card-border); font-size: 13px; gap: 8px; }
+    .rm-btn { color: #ef4444; background: none; border: none; font-size: 16px; cursor: pointer; padding: 2px 6px; }
+    .order-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .send-btn { width: 100%; padding: 11px; border-radius: 10px; border: none; font-weight: 700; font-size: 13.5px; cursor: pointer; text-align: center; text-decoration: none; display: block; }
+    .btn-copy { background: var(--gold); color: #000; }
+    .btn-tg { background: #229ED9; color: #fff; }
+    .btn-wa { background: #25D366; color: #000; }
+
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #000; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; display: none; z-index: 50; }
   </style>
 </head>
 <body>
-  <div class="container">
+<div class="toast" id="toast">Добавлено в корзину!</div>
 
-    <header>
-      <h1>VEPALY-ONLINE EDUCATION CENTER</h1>
-      <p>Vepaly KEY Program • Structured English & Academic Preparation</p>
-    </header>
-
-    <h2 class="section-title">Course Books & Definitions</h2>
-
-    <!-- Course 01 -->
-    <div class="course-card">
-      <img src="01_Starter_Preparation_for_Beginner.jpg" alt="Course 01">
-      <div class="course-info">
-        <div class="course-level">Course 01 • Starter</div>
-        <h3 class="course-title">Preparation for Beginner</h3>
-        <p class="course-desc">Alphabet, phonics, pronunciation rules, and essential first words for complete beginners.</p>
-      </div>
-    </div>
-
-    <!-- Course 02 -->
-    <div class="course-card">
-      <img src="02_Level_A1_Beginner.jpg" alt="Course 02">
-      <div class="course-info">
-        <div class="course-level">Course 02 • Level A1</div>
-        <h3 class="course-title">Beginner English</h3>
-        <p class="course-desc">Foundational grammar (To Be, Present Simple, Past Simple, Present Continuous) and basic daily dialogues.</p>
-      </div>
-    </div>
-
-    <!-- Course 03 -->
-    <div class="course-card">
-      <img src="03_Level_A2_Elementary.jpg" alt="Course 03">
-      <div class="course-info">
-        <div class="course-level">Course 03 • Level A2</div>
-        <h3 class="course-title">Elementary English</h3>
-        <p class="course-desc">Building everyday communication, expanding core vocabulary, and constructing clear sentences.</p>
-      </div>
-    </div>
-
-    <!-- Course 04 -->
-    <div class="course-card">
-      <img src="04_Level_B1_Pre_Intermediate.jpg" alt="Course 04">
-      <div class="course-info">
-        <div class="course-level">Course 04 • Level B1</div>
-        <h3 class="course-title">Pre-Intermediate English</h3>
-        <p class="course-desc">Connecting ideas fluently, handling real-life travel and work situations, and intermediate tenses.</p>
-      </div>
-    </div>
-
-    <!-- Course 05 -->
-    <div class="course-card">
-      <img src="05_Level_B2_Intermediate.jpg" alt="Course 05">
-      <div class="course-info">
-        <div class="course-level">Course 05 • Level B2</div>
-        <h3 class="course-title">Intermediate English</h3>
-        <p class="course-desc">Confident speaking, structured writing, complex grammar patterns, and active listening practice.</p>
-      </div>
-    </div>
-
-    <!-- Course 06 -->
-    <div class="course-card">
-      <img src="06_Level_C1_Upper_Intermediate.jpg" alt="Course 06">
-      <div class="course-info">
-        <div class="course-level">Course 06 • Level C1</div>
-        <h3 class="course-title">Upper-Intermediate English</h3>
-        <p class="course-desc">Advanced grammatical accuracy, nuanced vocabulary, idioms, and detailed text analysis.</p>
-      </div>
-    </div>
-
-    <!-- Course 07 -->
-    <div class="course-card">
-      <img src="07_Level_C2_Advanced.jpg" alt="Course 07">
-      <div class="course-info">
-        <div class="course-level">Course 07 • Level C2</div>
-        <h3 class="course-title">Advanced English</h3>
-        <p class="course-desc">Near-native fluency, sophisticated expression, professional rhetoric, and mastery of complex texts.</p>
-      </div>
-    </div>
-
-    <!-- Course 08 -->
-    <div class="course-card">
-      <img src="08_TOEFL.jpg" alt="Course 08">
-      <div class="course-info">
-        <div class="course-level">Course 08 • Exam Prep</div>
-        <h3 class="course-title">TOEFL Preparation</h3>
-        <p class="course-desc">Intensive training across Reading, Listening, Speaking, and Writing sections for high exam scores.</p>
-      </div>
-    </div>
-
-    <!-- Course 09 -->
-    <div class="course-card">
-      <img src="09_Academic_High_School_and_Master.jpg" alt="Course 09">
-      <div class="course-info">
-        <div class="course-level">Course 09 • Academic</div>
-        <h3 class="course-title">Master's & University Prep</h3>
-        <p class="course-desc">Specialized academic English and entrance exam preparation for international university admission.</p>
-      </div>
-    </div>
-
-    <!-- Course 10 -->
-    <div class="course-card">
-      <img src="10_Course_Name.jpg" alt="Course 10">
-      <div class="course-info">
-        <div class="course-level">Course 10</div>
-        <h3 class="course-title">Course 10 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 10 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 11 -->
-    <div class="course-card">
-      <img src="11_Course_Name.jpg" alt="Course 11">
-      <div class="course-info">
-        <div class="course-level">Course 11</div>
-        <h3 class="course-title">Course 11 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 11 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 12 -->
-    <div class="course-card">
-      <img src="12_Course_Name.jpg" alt="Course 12">
-      <div class="course-info">
-        <div class="course-level">Course 12</div>
-        <h3 class="course-title">Course 12 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 12 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 13 -->
-    <div class="course-card">
-      <img src="13_Course_Name.jpg" alt="Course 13">
-      <div class="course-info">
-        <div class="course-level">Course 13</div>
-        <h3 class="course-title">Course 13 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 13 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 14 -->
-    <div class="course-card">
-      <img src="14_Course_Name.jpg" alt="Course 14">
-      <div class="course-info">
-        <div class="course-level">Course 14</div>
-        <h3 class="course-title">Course 14 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 14 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 15 -->
-    <div class="course-card">
-      <img src="15_Course_Name.jpg" alt="Course 15">
-      <div class="course-info">
-        <div class="course-level">Course 15</div>
-        <h3 class="course-title">Course 15 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 15 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 16 -->
-    <div class="course-card">
-      <img src="16_Course_Name.jpg" alt="Course 16">
-      <div class="course-info">
-        <div class="course-level">Course 16</div>
-        <h3 class="course-title">Course 16 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 16 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 17 -->
-    <div class="course-card">
-      <img src="17_Course_Name.jpg" alt="Course 17">
-      <div class="course-info">
-        <div class="course-level">Course 17</div>
-        <h3 class="course-title">Course 17 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 17 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 18 -->
-    <div class="course-card">
-      <img src="18_Course_Name.jpg" alt="Course 18">
-      <div class="course-info">
-        <div class="course-level">Course 18</div>
-        <h3 class="course-title">Course 18 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 18 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 19 -->
-    <div class="course-card">
-      <img src="19_Course_Name.jpg" alt="Course 19">
-      <div class="course-info">
-        <div class="course-level">Course 19</div>
-        <h3 class="course-title">Course 19 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 19 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 20 -->
-    <div class="course-card">
-      <img src="20_Course_Name.jpg" alt="Course 20">
-      <div class="course-info">
-        <div class="course-level">Course 20</div>
-        <h3 class="course-title">Course 20 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 20 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 21 -->
-    <div class="course-card">
-      <img src="21_Course_Name.jpg" alt="Course 21">
-      <div class="course-info">
-        <div class="course-level">Course 21</div>
-        <h3 class="course-title">Course 21 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 21 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 22 -->
-    <div class="course-card">
-      <img src="22_Course_Name.jpg" alt="Course 22">
-      <div class="course-info">
-        <div class="course-level">Course 22</div>
-        <h3 class="course-title">Course 22 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 22 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 23 -->
-    <div class="course-card">
-      <img src="23_Course_Name.jpg" alt="Course 23">
-      <div class="course-info">
-        <div class="course-level">Course 23</div>
-        <h3 class="course-title">Course 23 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 23 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 24 -->
-    <div class="course-card">
-      <img src="24_Course_Name.jpg" alt="Course 24">
-      <div class="course-info">
-        <div class="course-level">Course 24</div>
-        <h3 class="course-title">Course 24 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 24 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 25 -->
-    <div class="course-card">
-      <img src="25_Course_Name.jpg" alt="Course 25">
-      <div class="course-info">
-        <div class="course-level">Course 25</div>
-        <h3 class="course-title">Course 25 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 25 here.</p>
-      </div>
-    </div>
-
-    <!-- Course 26 -->
-    <div class="course-card">
-      <img src="26_Course_Name.jpg" alt="Course 26">
-      <div class="course-info">
-        <div class="course-level">Course 26</div>
-        <h3 class="course-title">Course 26 Title</h3>
-        <p class="course-desc">Write the definition and details for Course 26 here.</p>
-      </div>
-    </div>
-
-    <h2 class="section-title">Online Tests</h2>
-
-    <div class="test-card">
-      <div class="course-level">LEVEL B2</div>
-      <h3 class="course-title">English Grammar & Vocabulary</h3>
-      <div class="badges">
-        <span class="badge">15 questions</span>
-        <span class="badge">45 minutes</span>
-        <span class="badge">1 attempt per browser</span>
-        <span class="badge">70% to pass</span>
-      </div>
-      <a href="#contact" class="btn">Intermediate (B2) Test</a>
-    </div>
-
-    <h2 class="section-title" id="contact">Contact & Enrollment</h2>
-
-    <div class="contact-card">
-      <div class="contact-item"><strong>Telegram:</strong> @vepaly_online7</div>
-      <div class="contact-item"><strong>WhatsApp:</strong> +7 981 896-23-55 / +971 930 5804</div>
-      <div class="contact-item"><strong>Instagram:</strong> @vepalyonlineeducation</div>
-      <div class="contact-item"><strong>Email:</strong> ishanolg@gmail.com</div>
-    </div>
-
+<header>
+  <div class="logo-wrap">
+    <img src="logo.jpg" alt="L'ESSENCE DE MAX NOIR" />
   </div>
+  <div class="brand-tag">Прямые поставки из Дубая • ОАЭ</div>
+  <h1>L'ESSENCE DE MAX</h1>
+  <div class="sub-noir">NOIR</div>
+  <p>Номерная парфюмерия в стеклянных флаконах-спреях <strong>10 мл / 20 мл / 50 мл</strong>.<br>
+  <strong>Стойкость:</strong> 8–12+ часов на коже • 2–3 дня на одежде. Есть тестеры.</p>
+  <button class="install-btn" id="install-btn" onclick="installApp()">📲 Установить как приложение на телефон</button>
+</header>
+  <!-- 1. QR SCAN CONFIRMATION BANNER -->
+<div id="qr-welcome-banner" style="display: none; background: linear-gradient(135deg, #1f1a0d, #141414); border: 1.5px solid #d4af37; border-radius: 12px; padding: 14px 16px; margin: 14px auto; max-width: 600px; text-align: center; color: #f5f5f5; font-family: sans-serif; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);">
+  <div style="color: #d4af37; font-weight: bold; font-size: 15px; margin-bottom: 4px;">
+    ✅ QR-код подтверждён • Официальный каталог
+  </div>
+  <div style="font-size: 13px; color: #e0e0e0; line-height: 1.4;">
+    Добро пожаловать в <strong>L'ESSENCE DE MAX NOIR</strong>! Вы открыли официальный каталог мастера-парфюмера. Выберите аромат ниже и отправьте заказ в один клик.
+  </div>
+</div>
+
+
+<div class="search-wrap">
+  <input type="text" class="search-input" id="search" placeholder="🔍 Поиск по номеру (№ 501, № 301, № 108) или названию..." oninput="renderCatalog()" />
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" onclick="setFilter('all', this)">Все ароматы (69)</button>
+  <button class="filter-btn" onclick="setFilter('lux', this)">1. MAX LUX ✨ № 501–528 (28)</button>
+  <button class="filter-btn" onclick="setFilter('selective', this)">2. SELECTIVE № 301–320 (19)</button>
+  <button class="filter-btn" onclick="setFilter('classic', this)">3. Классика № 107–139 (22)</button>
+</div>
+
+<div class="container">
+  <table class="tier-table">
+    <thead>
+      <tr>
+        <th>Коллекция / Номера</th>
+        <th>10 мл</th>
+        <th>20 мл</th>
+        <th>50 мл</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+              <td><strong>1. MAX LUX ✨ (№ 501–528)</strong> — Дубай Оригинал</td>
+      <td><strong>1 400 ₽</strong></td>
+      <td><strong>2 500 ₽</strong></td>
+      <td><strong>5 200 ₽</strong></td>
+
+      </tr>
+      <tr>
+        <td><strong>2. SELECTIVE (№ 301–320)</strong> — Ниша / Стойкие</td>
+        <td><strong>700 ₽</strong></td>
+        <td><strong>1 200 ₽</strong></td>
+        <td><strong>2 400 ₽</strong></td>
+      </tr>
+      <tr>
+        <td><strong>3. Классика (№ 107–139)</strong> — Повседневные</td>
+        <td><strong>500 ₽</strong></td>
+        <td><strong>850 ₽</strong></td>
+        <td><strong>1 750 ₽</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid" id="catalog"></div>
+</div>
+
+<div class="cart-bar">
+  <div class="cart-info">
+    Корзина: <span id="cart-count">0</span> шт. • <strong id="cart-total">0 ₽</strong>
+  </div>
+  <button class="open-cart-btn" onclick="toggleModal(true)">Оформить заказ</button>
+</div>
+
+<div class="modal" id="cart-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Ваш заказ — L'ESSENCE DE MAX NOIR</h3>
+      <button class="close-btn" onclick="toggleModal(false)">✕</button>
+    </div>
+    <div id="cart-items"></div>
+    <div style="margin-top:14px; font-size:16px; font-weight:700; text-align:right;">
+      Итого: <span id="modal-total" style="color:var(--gold)">0 ₽</span>
+    </div>
+    <div class="order-actions">
+          <button class="send-btn btn-copy" onclick="orderViaApp('max')">💬 Заказать в MAX (+7 981 896-23-55)</button>
+      <button class="send-btn btn-copy" onclick="orderViaApp('imo')">📞 Заказать в Imo (+7 981 896-23-55)</button>
+
+      <a class="send-btn btn-tg" id="tg-link" href="#" target="_blank">Отправить в Telegram (+7 981 896-23-55)</a>
+      <a class="send-btn btn-wa" id="wa-link" href="#" target="_blank">WhatsApp Dubai (+971 56 930-58-04)</a>
+    </div>
+    <p style="font-size:11px; color:var(--muted); text-align:center; margin-top:12px; line-height:1.4;">
+      MAX / Imo / Тел (RU): +7 981 896-23-55 • WhatsApp (Dubai): +971 56 930-58-04<br>
+      Усть-Луга • Кингисепп • Санкт-Петербург
+    </p>
+  </div>
+</div>
+<script>
+  const PRICING = {
+  lux:       { "10 мл": 1400, "20 мл": 2500, "50 мл": 5200 },
+  selective: { "10 мл": 700,  "20 мл": 1200, "50 мл": 2400 },
+  classic:   { "10 мл": 500,  "20 мл": 850,  "50 мл": 1750 }
+};
+
+
+    
+
+  const ITEMS = [
+    // ================= 1. MAX LUX (№ 501–526 • 26 ароматов) =================
+    { id: "501", line: "lux", code: "№ 501 • MAX LUX", hit: true, name: "Infinity Silver", notes: "Калабрийский бергамот, сычуаньский перец, лаванда, папуасская ваниль, амброксан. (10–12+ ч)" },
+    { id: "502", line: "lux", code: "№ 502 • MAX LUX", hit: true, name: "Infinity Intense", notes: "Цитрусы, травы, лаванда, шалфей, герань, насыщенная древесная база. (8–10 ч)" },
+    { id: "503", line: "lux", code: "№ 503 • MAX LUX", hit: true, name: "D'Amour Hot", notes: "Трубочный табак, колумбийский кофе, ваниль, бобы тонка, какао, пачули, амбра. (12+ ч)" },
+    { id: "504", line: "lux", code: "№ 504 • MAX LUX", hit: true, name: "Black Rouge", notes: "Фисташка, груша, мандарин, миндаль, магнолия, флердоранж, тёплая амбра. (10–12 ч)" },
+    { id: "505", line: "lux", code: "№ 505 • MAX LUX", hit: false, name: "Innocent", notes: "Кардамон, гваяковое дерево, кедр, пачули, кашемировое дерево, амбра, ваниль." },
+    { id: "506", line: "lux", code: "№ 506 • MAX LUX", hit: true, name: "Delicate Rose", notes: "Ландыш, груша, белый мускус, ваниль, карамель, сандал, амбра, бобы тонка." },
+    { id: "507", line: "lux", code: "№ 507 • MAX LUX", hit: false, name: "Chrome", notes: "Бергамот, берёза, ирис, перец, амбра, чай, ветивер, дубовый мох, кедр." },
+    { id: "508", line: "lux", code: "№ 508 • MAX LUX", hit: false, name: "Roadster Intense", notes: "Насыщенный древесно-пряный и амбровый мужской аромат повышенной стойкости." },
+    { id: "509", line: "lux", code: "№ 509 • MAX LUX", hit: true, name: "Verdazur", notes: "Кардамон, розовый грейпфрут, ирис, мускатный орех, сухая древесина, мускус, амбра." },
+    { id: "510", line: "lux", code: "№ 510 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Oud Impérial", notes: "Шафран, засахаренный миндаль, уд, тёплая амбра, кожа, сандал • Стойкий унисекс (2–3 дня на одежде)" },
+    { id: "511", line: "lux", code: "№ 511 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Fumée Royale", notes: "Ладан, агарвуд (уд), табак, смолы, чёрный кофе • Мощный дымный мужской (2–3 дня на одежде)" },
+    { id: "512", line: "lux", code: "№ 512 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Élixir Noir", notes: "Чёрный кофе, кардамон, корица, бобы тонка, ваниль, мускус • Сладковато-пряный вечерний (12+ ч)" },
+    { id: "513", line: "lux", code: "№ 513 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Saphir Marin", notes: "Морские ноты, шафран, фиалка, роза, амбра, сандал, уд • Свежий и глубокий мужской (12+ ч)" },
+    { id: "514", line: "lux", code: "№ 514 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Nuit de Cuir", notes: "Грейпфрут, бергамот, мандарин, чёрная смородина, розовый перец, кедр, амбра • Дерзкий вечерний (12+ ч)" },
+    { id: "515", line: "lux", code: "№ 515 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Marbre Noir", notes: "Цитрусы, лист фиалки, ирис, бергамот, кожа, пудровый мускус • Статусный кожаный унисекс (12+ ч)" },
+    { id: "516", line: "lux", code: "№ 516 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Or Blanc", notes: "Белый персик, малина, бергамот, роза, жасмин, уд, сандал, белый мускус • Бархатный удовый унисекс (12+ ч)" },
+    { id: "517", line: "lux", code: "№ 517 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Égoïste Platinum", notes: "Лаванда, розмарин, герань, шалфей, кедр, ветивер • Статусный мужской (12+ ч)" },
+    { id: "518", line: "lux", code: "№ 518 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Fahrenheit", notes: "Кожа, лист фиалки, кедр, мускатный орех, амбра • Глубокий мужской (12+ ч)" },
+    { id: "519", line: "lux", code: "№ 519 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Chocolat Blanc", notes: "Белый шоколад, ваниль, сливки, какао, мускус • Нежный гурманский женский (12+ ч)" },
+    { id: "520", line: "lux", code: "№ 520 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Molécule Mandarine", notes: "Сочный мандарин, молекула Iso E Super, древесно-амбровый шлейф • Свежий унисекс (12+ ч)" },
+    { id: "521", line: "lux", code: "№ 521 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Part des Anges", notes: "Коньяк, корица, дубовая бочка, бобы тонка, пралине, ваниль • Тёплый гурманский унисекс (12+ ч)" },
+    { id: "522", line: "lux", code: "№ 522 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Fleur & Molécule", notes: "Личи, персик, пион, бергамот, амброксан, древесный мускус • Яркий шлейфовый унисекс (12+ ч)" },
+    { id: "523", line: "lux", code: "№ 523 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Symphonie", notes: "Грейпфрут, бергамот, имбирь, лёгкие цитрусово-мускусные ноты • Свежий элитный унисекс (12+ ч)" },
+    { id: "524", line: "lux", code: "№ 524 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Bal d'Afrique", notes: "Бархатцы, лимон, бергамот, чёрная смородина, фиалка, ветивер, кедр • Тёплый древесный унисекс (12+ ч)" },
+    { id: "525", line: "lux", code: "№ 525 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Talisman Bleu", notes: "Груша, бергамот, мандарин, имбирь, флердоранж, амброфикс, мускус • Стойкий унисекс (12+ ч)" },
+    { id: "526", line: "lux", code: "№ 526 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Gaba", notes: "Мандарин, апельсин, османтус, жасмин, амброксан, мускус, древесные ноты • Эффектный унисекс (12+ ч)" },
+    { id: "527", line: "lux", code: "№ 527 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Ganymède (Lux)", notes: "Мандарин, шафран, фиалка, бессмертник, замша, минеральные ноты • Концентрированный унисекс (12+ ч)" },
+    { id: "528", line: "lux", code: "№ 528 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — Armani Code (Lux)", notes: "Бергамот, зелёный мандарин, лаванда, бобы тонка, кедр • Стойкий вечерний мужской (12+ ч)" },
+
+
+    // ================= 2. SELECTIVE (№ 301–320 • 19 ароматов) =================
+    { id: "301", line: "selective", code: "№ 301 • SELECTIVE", hit: true, name: "Creed — Aventus", notes: "Ананас, бергамот, дымная берёза, дубовый мох, мускус" },
+    { id: "302", line: "selective", code: "№ 302 • SELECTIVE", hit: true, name: "Christian Dior — Sauvage", notes: "Калабрийский бергамот, сычуаньский перец, амброксан, кедр" },
+    { id: "304", line: "selective", code: "№ 304 • SELECTIVE", hit: false, name: "Ex Nihilo — Fleur Narcotique", notes: "Бергамот, личи, персик, пион, древесный мускус" },
+    { id: "305", line: "selective", code: "№ 305 • SELECTIVE", hit: true, name: "Tiziana Terenzi — Kirke", notes: "Маракуйя, персик, груша, мускус, сандал, ваниль" },
+    { id: "306", line: "selective", code: "№ 306 • SELECTIVE", hit: true, name: "Tom Ford — Oud Wood", notes: "Редкий уд, сандал, кардамон, ветивер, бобы тонка" },
+    { id: "307", line: "selective", code: "№ 307 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Tobacco Vanille", notes: "Благородный табачный лист, тёплая ваниль, какао и пряности • Стойкий унисекс" },
+    { id: "308", line: "selective", code: "№ 308 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Eau Fraîche Noir", notes: "Белый лимон, бергамот, карамбола, белый кедр, тархун и амбра • Свежий мужской" },
+    { id: "309", line: "selective", code: "№ 309 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Gold Million Noir", notes: "Красный мандарин, грейпфрут, корица, пряности, кожа и золотая амбра • Стойкий мужской" },
+    { id: "310", line: "selective", code: "№ 310 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Tabac Nomade", notes: "Корица, агарвуд (уд), шафран, мускатный орех, яблоко, табак, пачули, ваниль • Пряный мужской (10–12 ч)" },
+    { id: "311", line: "selective", code: "№ 311 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Ombre Sacrée", notes: "Бергамот, элеми, морские ноты, розмарин, чёрный перец, ладан, пачули, амбра • Древесно-дымный (10–12 ч)" },
+    { id: "312", line: "selective", code: "№ 312 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Velours Ambré", notes: "Ваниль, лаванда, ветивер, тёплая амбра • Плотный стойкий унисекс (10–12 ч)" },
+    { id: "313", line: "selective", code: "№ 313 • SELECTIVE", hit: false, name: "L'ESSENCE DE MAX — Baie d'Amour", notes: "Груша, клубника, малина, жасмин, пион, пачули, белый мускус, ваниль • Романтичный женский (8–10 ч)" },
+    { id: "314", line: "selective", code: "№ 314 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Intrigue Fatale", notes: "Османтус, белый чай, сандал, цветок апельсина, ваниль, кашмеран • Чувственный женский (10–12 ч)" },
+    { id: "315", line: "selective", code: "№ 315 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Eau Tzigane", notes: "Бергамот, лимон, можжевельник, сосновые иголки, ладан, ваниль, сандал • Стойкий унисекс (10–12 ч)" },
+    { id: "316", line: "selective", code: "№ 316 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — L'Impératrice", notes: "Киви, ревень, розовый перец, арбуз, жасмин, лимонное дерево, мускус • Сочный женский (8–10 ч)" },
+    { id: "317", line: "selective", code: "№ 317 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Bois Impérial", notes: "Тайский базилик, сычуаньский перец, ветивер, акигалавуд, пачули, амброфикс • Шлейфовый унисекс (10–12 ч)" },
+    { id: "318", line: "selective", code: "№ 318 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Opium Noir", notes: "Груша, розовый перец, чёрный кофе, жасмин, ваниль, пачули, кедр • Сладкий вечерний женский (10–12 ч)" },
+    { id: "319", line: "selective", code: "№ 319 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Guidance", notes: "Груша, лесной орех, олибанум, роза, османтус, шафран, сандал, ваниль • Статусный женский (10–12 ч)" },
+    { id: "320", line: "selective", code: "№ 320 • SELECTIVE", hit: true, name: "L'ESSENCE DE MAX — Allure Sport", notes: "Апельсин, морские ноты, альдегиды, нероли, кедр, белый мускус, бобы тонка • Свежий мужской (10–12 ч)" },
+
+    // ================= 3. КЛАССИКА (№ 107–139 • 22 аромата) =================
+    { id: "107", line: "classic", code: "№ 107", hit: false, name: "Giorgio Armani — Acqua di Giò", notes: "Морские ноты, цитрусы, лёгкий ароматический шлейф" },
+    { id: "108", line: "classic", code: "№ 108", hit: true, name: "Hugo Boss — Boss Bottled", notes: "Яблоко, корица, ваниль, древесные ноты" },
+    { id: "113", line: "classic", code: "№ 113", hit: false, name: "Carolina Herrera — 212 Men", notes: "Зелёные ноты, свежесть, специи, мускус" },
+    { id: "114", line: "classic", code: "№ 114", hit: true, name: "Paco Rabanne — Invictus", notes: "Морской аккорд, грейпфрут, лавровый лист, амбра" },
+    { id: "116", line: "classic", code: "№ 116", hit: false, name: "Dolce & Gabbana — Light Blue Pour Homme", notes: "Средиземноморский цитрус, можжевельник" },
+    { id: "121", line: "classic", code: "№ 121", hit: false, name: "Azzaro — Chrome", notes: "Свежий цитрус, розмарин, белый мускус" },
+    { id: "124", line: "classic", code: "№ 124", hit: false, name: "Christian Dior — Dior Homme Sport", notes: "Искрящийся цитрус, имбирь, элеми, кедр" },
+    { id: "125", line: "classic", code: "№ 125", hit: false, name: "Paco Rabanne — Black XS", notes: "Лимон, пралине, корица, чёрный кардамон" },
+    { id: "126", line: "classic", code: "№ 126", hit: false, name: "MAX — Classic I", notes: "Зелёное яблоко, туя, хвоя сосны, жасмин, кедр, белый мускус, ветивер, пачули, Molecule 02" },
+    { id: "127", line: "classic", code: "№ 127", hit: false, name: "MAX — Classic II", notes: "Белый лимон, бергамот, карамбола, кардамон, зелёное яблоко, туя, кедр, хвоя сосны, мускатный шалфей, чёрный перец, жасмин, мускус, амбра, ветивер, масло Hayati, Molecule 02" },
+    { id: "128", line: "classic", code: "№ 128", hit: true, name: "L'ESSENCE DE MAX — Tabac Vanille (Classique)", notes: "Лист табака, сладкая ваниль, какао, сухофрукты и тёплые специи • Унисекс" },
+    { id: "129", line: "classic", code: "№ 129", hit: true, name: "L'ESSENCE DE MAX — Ganymède", notes: "Мандарин, шафран, фиалка, бессмертник, замша, минеральные ноты • Унисекс" },
+    { id: "130", line: "classic", code: "№ 130", hit: true, name: "L'ESSENCE DE MAX — Musc & Rose", notes: "Непальская роза, жасмин, белый мускус, амбра • Стойкий женский" },
+    { id: "131", line: "classic", code: "№ 131", hit: false, name: "L'ESSENCE DE MAX — Uomo", notes: "Бергамот, фужерные травы, лаванда, кедр, амбра • Мужской" },
+    { id: "132", line: "classic", code: "№ 132", hit: true, name: "L'ESSENCE DE MAX — Afghan Noir", notes: "Зелёные ноты, смолы, древесина, табак, ладан, кофе, уд • Насыщенный унисекс" },
+    { id: "133", line: "classic", code: "№ 133", hit: true, name: "L'ESSENCE DE MAX — L'Imagination", notes: "Цитрон, калабрийский бергамот, сицилийский апельсин, нероли, имбирь, чёрный чай, амброксан • Унисекс" },
+    { id: "134", line: "classic", code: "№ 134", hit: true, name: "L'ESSENCE DE MAX — Éros", notes: "Мята, зелёное яблоко, лимон, бобы тонка, амброксан, герань, ваниль • Мужской" },
+    { id: "135", line: "classic", code: "№ 135", hit: true, name: "L'ESSENCE DE MAX — Yara & Rouge", notes: "Орхидея, гелиотроп, тропические фрукты, шафран, жасмин, карамельная амбра • Женский / Унисекс" },
+    { id: "136", line: "classic", code: "№ 136", hit: true, name: "L'ESSENCE DE MAX — Gourmand Chocolat", notes: "Горький шоколад, какао, ваниль, выпечка, сухофрукты, бобы тонка • Унисекс" },
+    { id: "137", line: "classic", code: "№ 137", hit: true, name: "L'ESSENCE DE MAX — Cerise Perdue", notes: "Спелая вишня, горький миндаль, ликёр, турецкая роза, жасмин, бобы тонка • Женский / Унисекс" },
+    { id: "138", line: "classic", code: "№ 138", hit: true, name: "L'ESSENCE DE MAX — Tigre", notes: "Сочный грейпфрут, имбирь, амбретта, амброксан, ветивер, мускус • Мужской" },
+    { id: "139", line: "classic", code: "№ 139", hit: true, name: "L'ESSENCE DE MAX — L'Homme Adventure", notes: "Цитрусы, пряные специи, благородная древесина, амбра • Мужской" }
+];
+
+
+  let activeFilter = "all";
+  let selectedSize = {};
+  ITEMS.forEach(item => selectedSize[item.id] = "10 мл");
+  let cart = [];
+
+  function setFilter(cat, btn) {
+    activeFilter = cat;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderCatalog();
+  }
+
+  function pickSize(id, sz) {
+    selectedSize[id] = sz;
+    renderCatalog();
+  }
+
+  function renderCatalog() {
+    const q = document.getElementById("search").value.toLowerCase().trim();
+    const grid = document.getElementById("catalog");
+    grid.innerHTML = "";
+
+    const filtered = ITEMS.filter(item => {
+      const matchCat = activeFilter === "all" || item.line === activeFilter;
+      const matchSearch =
+        !q ||
+        item.name.toLowerCase().includes(q) ||
+        item.code.toLowerCase().includes(q) ||
+        item.notes.toLowerCase().includes(q);
+      return matchCat && matchSearch;
+    });
+
+    filtered.forEach(item => {
+      const priceTable = PRICING[item.line];
+      const curSz = selectedSize[item.id];
+      const curPrice = priceTable[curSz];
+
+      const sizeButtons = Object.keys(priceTable).map(sz => `
+        <div class="size-opt ${curSz === sz ? 'selected' : ''}" onclick="pickSize('${item.id}', '${sz}')">
+          ${sz} • ${priceTable[sz]} ₽
+        </div>
+      `).join("");
+
+          grid.innerHTML += `
+      <div class="card ${item.line === 'lux' ? 'lux-card' : ''}">
+        <div style="position:relative; width:100%; overflow:hidden; border-radius:12px;">
+          <img src="${curSz.includes('50') ? '50ml.jpg' : curSz.includes('20') ? '20ml.jpg' : '10ml.jpg'}" style="width:100%; display:block; transform:scale(1.18); transform-origin:center center;">
+                               <div style="
+            position: absolute;
+            top: ${curSz.includes('50') ? '33.5%' : curSz.includes('20') ? '30%' : '39%'};
+            left: ${curSz.includes('50') ? '47.5%' : curSz.includes('20') ? '51.5%' : '50%'};
+            transform: translateX(-50%);
+            width: ${curSz.includes('50') ? '29%' : curSz.includes('20') ? '31%' : '18.5%'};
+            height: ${curSz.includes('50') ? '42%' : curSz.includes('20') ? '57%' : '47%'};
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3px 2px;
+            background: #0e0d0b;
+            border: 1px solid rgba(212, 175, 55, 0.7);
+            text-align: center;
+            box-sizing: border-box;
+            overflow: hidden;
+            pointer-events: none;
+          ">
+            <svg viewBox="0 0 100 88" style="width:${curSz.includes('50') ? '24px' : curSz.includes('20') ? '24px' : '15px'}; height:${curSz.includes('50') ? '21px' : curSz.includes('20') ? '21px' : '13px'}; margin-bottom:2px;">
+              <defs>
+                <linearGradient id="maxGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f3d689"/>
+                  <stop offset="50%" stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#9e7625"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 78 L12 12 L50 50 L88 12 L88 78 L63 71 L71 61 L64 49" fill="none" stroke="url(#maxGold)" stroke-width="5.5" stroke-linejoin="miter"/>
+              <path d="M12 78 L37 71 L29 61 L36 49" fill="none" stroke="url(#maxGold)" stroke-width="5.5" stroke-linejoin="miter"/>
+              <path d="M22 35 L50 63 L78 35" fill="none" stroke="url(#maxGold)" stroke-width="5.5" stroke-linecap="square"/>
+            </svg>
+            <div style="font-size:${curSz.includes('50') ? '5.5px' : curSz.includes('20') ? '5.5px' : '6px'}; transform:${curSz.includes('10') ? 'scale(0.54)' : 'none'}; letter-spacing:0.3px; color:#d4af37; text-transform:uppercase; white-space:nowrap;">L'ESSENCE DE MAX</div>
+            <div style="font-size:${curSz.includes('50') ? '9.5px' : curSz.includes('20') ? '9.5px' : '6px'}; font-weight:700; color:#ffffff; margin:3px 0; line-height:1.15;">${item.name}</div>
+            <div style="font-size:${curSz.includes('50') ? '7px' : curSz.includes('20') ? '7px' : '5px'}; color:#cccccc;">${curSz}</div>
+          </div>
+
+
+
+
+
+
+
+
+
+                       
+          </div>
+
+        </div>
+
+        <div>
+          <div class="card-top">
+            <span class="num-badge">${item.code}</span>
+            ${item.hit ? '<span class="hit-badge">СТОЙКИЙ ХИТ 🔥</span>' : ''}
+          </div>
+          <h3>${item.name}</h3>
+          <p class="notes">${item.notes}</p>
+          <div class="size-grid">${sizeButtons}</div>
+          <button class="add-btn" onclick="addToCart('${item.id}')">В корзину • ${curPrice} ₽</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+  function addToCart(id) {
+    const item = ITEMS.find(i => i.id === id);
+    const sz = selectedSize[id];
+    const price = PRICING[item.line][sz];
+    cart.push({ label: `№ ${item.id} (${item.name})`, size: sz, price });
+    updateCart();
+    const t = document.getElementById("toast");
+    t.style.display = "block";
+    setTimeout(() => t.style.display = "none", 1300);
+  }
+
+  function removeCart(idx) {
+    cart.splice(idx, 1);
+    updateCart();
+  }
+
+  function updateCart() {
+    document.getElementById("cart-count").innerText = cart.length;
+    const total = cart.reduce((s, x) => s + x.price, 0);
+    document.getElementById("cart-total").innerText = total + " ₽";
+    document.getElementById("modal-total").innerText = total + " ₽";
+
+    const list = document.getElementById("cart-items");
+    if (cart.length === 0) {
+      list.innerHTML = `<p style="color:var(--muted); font-size:13px;">Корзина пока пуста</p>`;
+    } else {
+      list.innerHTML = cart.map((c, idx) => `
+        <div class="cart-item">
+          <span><strong>${c.label}</strong> — ${c.size}</span>
+          <span style="white-space:nowrap">${c.price} ₽ <button class="rm-btn" onclick="removeCart(${idx})">✕</button></span>
+        </div>
+      `).join("");
+    }
+
+    const text = buildOrderText(total);
+    document.getElementById("wa-link").href = `https://wa.me/971569305804?text=${encodeURIComponent(text)}`;
+document.getElementById("tg-link").href = `https://t.me/+79818962355?text=${encodeURIComponent(text)}`;
+
+
+  }
+
+  function buildOrderText(total) {
+    if (cart.length === 0) return "Здравствуйте! Хочу заказать парфюм в L'ESSENCE DE MAX NOIR.";
+    const lines = cart.map((c, i) => `${i + 1}. ${c.label} (${c.size}) — ${c.price} ₽`).join("\n");
+    return `Здравствуйте! Мой заказ в L'ESSENCE DE MAX NOIR:\n\n${lines}\n\nИтого: ${total} ₽`;
+    }
+    function orderViaApp(app) {
+    const total = cart.reduce((s, x) => s + x.price, 0);
+    const text = buildOrderText(total);
+    const el = document.createElement("textarea");
+    el.value = text;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand("copy");
+    document.body.removeChild(el);
+    const t = document.getElementById("toast");
+    if (t) {
+      t.textContent = "Заказ скопирован! Вставьте в чат";
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3500);
+    }
+    const url = app === "max"
+      ? "https://max.ru/u/f9LHodD0cOJ4r5ctw9fGd2vaDnLZ-QzHIMOljRcJbmOzQMyUde9q3pKpkxc"
+      : "imo://";
+    setTimeout(() => { window.location.href = url; }, 600);
+  }
+function toggleModal(show) {
+
+    document.getElementById("cart-modal").classList.toggle("open", show);
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+
+  let deferredPrompt;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+  } else {
+    document.getElementById("install-modal").classList.add("open");
+  }
+   }
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.getRegistrations().then(r => r.forEach(x => x.unregister())); }
+if ('caches' in window) { caches.keys().then(k => k.forEach(c => caches.delete(c))); }
+renderCatalog(); 
+  updateCart();
+</script>
+  <!-- 2. MASTER PERFUMER + HANDCRAFTED PURE OILS + QR CARD -->
+<section class="handcrafted-qr-card" style="background: #141414; border: 1px solid #d4af37; border-radius: 14px; padding: 22px 20px; margin: 20px auto; max-width: 600px; text-align: center; color: #f5f5f5; font-family: sans-serif;">
+  
+  <div style="display: inline-block; background: linear-gradient(135deg, #d4af37, #aa8218); color: #141414; font-weight: bold; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 12px;">
+    ★ MASTER PERFUMER • МАСТЕР-ПАРФЮМЕР ★
+  </div>
+
+  <h2 style="color: #d4af37; margin-top: 0; font-size: 20px; letter-spacing: 1px;">
+    АВТОРСКАЯ ПАРФЮМЕРИЯ РУЧНОЙ РАБОТЫ
+  </h2>
+  
+  <p style="font-size: 14px; line-height: 1.6; color: #e0e0e0; margin-bottom: 14px;">
+    Каждый аромат <strong>L'ESSENCE DE MAX NOIR</strong> создаёт и разливает лично мастер-парфюмер <strong>Мухамметгурбанов Ишангулы Аннабердиевич</strong> из <strong>100% концентрированных парфюмерных масел</strong> — с точной выдержкой пропорций, без разбавления дешёвой водой и слабыми отдушками.
+  </p>
+
+  <ul style="list-style: none; padding: 0; margin: 0 auto 18px; font-size: 13px; color: #cccccc; line-height: 1.7;">
+    <li>✨ <strong>Мастерский подход:</strong> высокая концентрация масел — стойкость 8–12+ часов на коже и 2–3 дня на одежде</li>
+    <li>🧪 <strong>Личный контроль качества:</strong> ручной розлив и проверка каждой партии (10, 20 и 50 мл)</li>
+    <li>🤝 <strong>Прямая продажа от мастера:</strong> честная цена без наценок посредников</li>
+  </ul>
+
+  <div style="background: #ffffff; padding: 12px; border-radius: 10px; display: inline-block; margin-bottom: 10px;">
+    <img src="qr.png" alt="QR-код каталога L'ESSENCE DE MAX NOIR" style="width: 170px; height: 170px; display: block;" />
+  </div>
+
+  <p style="font-size: 13px; color: #d4af37; font-weight: bold; margin: 6px 0 2px;">
+    Наведите камеру на QR-код, чтобы открыть полный каталог (69+ ароматов)
+  </p>
+  <p style="font-size: 12px; color: #999999; margin: 0;">
+    Master Perfumer: Мухамметгурбанов Ишангулы Аннабердиевич • MAX / Imo / Telegram: +7 981 896-23-55
+  </p>
+
+</section>
+
+<script>
+  (function() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('qr') === '1') {
+      const banner = document.getElementById('qr-welcome-banner');
+      if (banner) {
+        banner.style.display = 'block';
+      }
+    }
+  })();
+</script>
+
+  <footer class="site-footer" style="text-align: center; padding: 24px 16px; border-top: 1px solid #2a2a2a; color: #d4af37; font-family: sans-serif;">
+  <div style="margin-bottom: 16px;">
+    <p style="margin: 0 0 4px 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #999;">
+      Основатель и руководитель проекта
+    </p>
+    <p style="margin: 0; font-size: 1.05rem; font-weight: bold; color: #ffffff;">
+      Мухамметгурбанов Ишангулы Аннабердиевич
+    </p>
+    <p style="margin: 2px 0 0 0; font-size: 0.8rem; color: #aaaaaa;">
+      Muhammetgurbanov Ishanguly Annaberdiyevich • Founder &amp; Manager
+    </p>
+  </div>>
+  <div style="margin-bottom: 16px; font-size: 0.95rem; line-height: 1.6;">
+    <div>
+      <strong>Менеджер Max (MAX / Imo / Тел RU):</strong>
+      <a href="tel:+79818962355" style="color: #d4af37; text-decoration: none;">+7 981 896-23-55</a>
+    </div>
+    <div>
+      <strong>WhatsApp (Dubai, UAE):</strong>
+      <a href="https://wa.me" target="_blank" style="color: #d4af37; text-decoration: none;">+971 56 930-58-04</a>
+    </div>
+  </div>
+  <div style="font-size: 0.85rem; color: #888;">
+    Усть-Луга • Кингисепп • Санкт-Петербург<br>
+    © 2026 L'ESSENCE DE MAX NOIR
+  </div>
+  <p style="font-size: 12px; color: #9ca3af; margin-top: 10px;"><strong>L'ESSENCE DE MAX NOIR (Max Lux / Max Parfum)</strong> — Official Fragrance Catalog.</p>
+  <p style="font-size: 12px; color: #9ca3af; margin-top: 4px;">Explore our collection of long-lasting <em>parfüm</em>, <em>perfume</em>, <em>duhi</em> (духи и парфюм), and signature luxury <em>smells</em> for men and women in 10 ml, 20 ml, and 50 ml bottles.</p>
+]</footer>
+
 </body>
 </html>
