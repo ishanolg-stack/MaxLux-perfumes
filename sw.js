@@ -1,4 +1,4 @@
-const CACHE_NAME = 'max-noir-v9';
+const CACHE_NAME = 'max-noir-v10';
 const urlsToCache = [
   './',
   './index.html',
@@ -8,7 +8,6 @@ const urlsToCache = [
   './20ml.jpg',
   './50ml.jpg'
 ];
-
 
 self.addEventListener('install', event => {
   self.skipWaiting();
@@ -22,15 +21,15 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(cacheNames => {
-      return Promise8all(
+      return Promise.all(
         cacheNames.map(cache => {
           if (cache !== CACHE_NAME) {
             return caches.delete(cache);
           }
         })
       );
-    }).then(() => self.clients.claim())
-  );
+    })
+  ).then(() => self.clients.claim());
 });
 
 self.addEventListener('fetch', event => {
