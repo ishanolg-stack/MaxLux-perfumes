@@ -958,6 +958,70 @@ renderCatalog();
       <p style="margin: 0; color: #dddddd; font-size: 0.95rem;">«Взял № 301 20 мл, сделали приятную скидку. Запах раскрывается шикарно, держится с утра до позднего вечера.»</p>
     </div>
   </div>
+      <div id="custom-reviews-list" style="display: grid; gap: 14px; margin-top: 14px;"></div>
+
+  <form id="review-form" style="margin-top: 24px; padding: 18px; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 12px;">
+    <h4 style="color: #d4af37; margin: 0 0 12px 0; font-size: 1.05rem;">✍️ Оставить свой отзыв о парфюме</h4>
+    
+    <div style="display: grid; gap: 10px;">
+      <input type="text" id="rev-name" placeholder="Ваше имя (например: Алексей)" required style="width: 100%; padding: 10px 12px; background: #141418; border: 1px solid #333; border-radius: 8px; color: #fff; box-sizing: border-box;">
+      
+      <div style="display: flex; gap: 10px;">
+        <input type="text" id="rev-perfume" placeholder="Номер аромата (например: № 531)" style="flex: 1; padding: 10px 12px; background: #141418; border: 1px solid #333; border-radius: 8px; color: #fff; box-sizing: border-box;">
+        <select id="rev-rating" style="padding: 10px 12px; background: #141418; border: 1px solid #333; border-radius: 8px; color: #d4af37; font-weight: bold;">
+          <option value="★★★★★">★★★★★ (5)</option>
+          <option value="★★★★☆">★★★★☆ (4)</option>
+          <option value="★★★☆☆">★★★☆☆ (3)</option>
+        </select>
+      </div>
+
+      <textarea id="rev-text" rows="3" placeholder="Напишите ваши впечатления о стойкости и аромате..." required style="width: 100%; padding: 10px 12px; background: #141418; border: 1px solid #333; border-radius: 8px; color: #fff; box-sizing: border-box; font-family: inherit;"></textarea>
+
+      <button type="submit" style="padding: 12px; background: linear-gradient(135deg, #d4af37, #b8860b); color: #0b0b0e; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; font-size: 0.95rem;">
+        Опубликовать отзыв
+      </button>
+    </div>
+    <p id="rev-status" style="display: none; color: #4ade80; margin: 10px 0 0 0; font-size: 0.9rem;">✅ Спасибо! Ваш отзыв опубликован.</p>
+  </form>
+
+  <script>
+    (function() {
+      const form = document.getElementById('review-form');
+      const list = document.getElementById('custom-reviews-list');
+      const status = document.getElementById('rev-status');
+      const saved = JSON.parse(localStorage.getItem('max_noir_reviews') || '[]');
+
+      function renderReview(r) {
+        const card = document.createElement('div');
+        card.style.cssText = 'padding: 14px; background: rgba(0, 0, 0, 0.35); border-left: 3px solid #d4af37; border-radius: 8px;';
+        const title = r.perfume ? `${r.rating} ${r.name} — ${r.perfume}` : `${r.rating} ${r.name}`;
+        card.innerHTML = `<div style="color: #d4af37; font-weight: bold; margin-bottom: 4px;"></div><p style="margin: 0; color: #dddddd; font-size: 0.95rem;"></p>`;
+        card.querySelector('div').textContent = title;
+        card.querySelector('p').textContent = `«${r.text}»`;
+        list.prepend(card);
+      }
+
+      saved.forEach(renderReview);
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const review = {
+          name: document.getElementById('rev-name').value.trim(),
+          perfume: document.getElementById('rev-perfume').value.trim(),
+          rating: document.getElementById('rev-rating').value,
+          text: document.getElementById('rev-text').value.trim()
+        };
+        if (!review.name || !review.text) return;
+        saved.push(review);
+        localStorage.setItem('max_noir_reviews', JSON.stringify(saved));
+        renderReview(review);
+        form.reset();
+        status.style.display = 'block';
+        setTimeout(() => { status.style.display = 'none'; }, 4000);
+      });
+    })();
+  </script>
+
 </section>
 
 
