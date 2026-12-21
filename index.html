@@ -452,13 +452,21 @@
   const PRICING = {
   lux:       { "10 мл": 1400, "20 мл": 2500, "50 мл": 5200 },
   selective: { "10 мл": 700,  "20 мл": 1200, "50 мл": 2400 },
-  classic:   { "10 мл": 500,  "20 мл": 850,  "50 мл": 1750 }
+  classic:   { "10 мл": 500,  "20 мл": 850,  "50 мл": 1750 },
+  private:   { "50 мл": 9000 }
 };
+
 
 
     
 
   const ITEMS = [
+      // ================ PRIVATE RESERVE (№ 701-704 • 50 МЛ | 9 000 ₽) ================
+  { id: "701", line: "private", code: "№ 701 • PRIVATE RESERVE", hit: true, name: "My Imagination", gender: "Унисекс", notes: "Сицилийский апельсин, калабрийский бергамот, имбирь, цейлонская корица, китайский чёрный чай, амброксан", desc: "Авторская ручная сборка из оригинального концентрата в плотности Extrait de Parfum. Стойкость до 24 часов. Только 50 мл." },
+  { id: "702", line: "private", code: "№ 702 • PRIVATE RESERVE", hit: true, name: "My Ganymede", gender: "Унисекс", notes: "Итальянский мандарин, шафран, лист фиалки, минеральная замша, древесный аккорд", desc: "Авторская ручная сборка из оригинального концентрата в плотности Extrait de Parfum. Стойкость более 24 часов. Только 50 мл." },
+  { id: "703", line: "private", code: "№ 703 • PRIVATE RESERVE", hit: true, name: "My Ombre Nomade", gender: "Унисекс", notes: "Дымный уд, ладан, дамасская роза, спелая малина, шафран", desc: "Авторская ручная сборка из оригинального концентрата в плотности Extrait de Parfum. Максимальная плотность и стойкость. Только 50 мл." },
+  { id: "704", line: "private", code: "№ 704 • PRIVATE RESERVE", hit: true, name: "My Molecule", gender: "Унисекс", notes: "Чистая феромонная молекула Iso E Super (бархатистый кедр, тёплая амбра)", desc: "Авторский Pure Iso E Super Extract высокой плотности. Подстраивается под химию кожи и создаёт притягательный шлейф. Только 50 мл." },
+
     // ================= 1. MAX LUX (№ 501–537 • 37 ароматов) =================
     { id: "501", line: "lux", code: "№ 501 • MAX LUX", hit: true, name: "Infinity Silver", notes: "Калабрийский бергамот, сычуаньский перец, лаванда, папуасская ваниль, амброксан. (10–12+ ч)" },
     { id: "502", line: "lux", code: "№ 502 • MAX LUX", hit: true, name: "Infinity Intense", notes: "Цитрусы, травы, лаванда, шалфей, герань, насыщенная древесная база. (8–10 ч)" },
@@ -549,7 +557,8 @@
 
   let activeFilter = "all";
   let selectedSize = {};
-  ITEMS.forEach(item => selectedSize[item.id] = "10 мл");
+  ITEMS.forEach(item => selectedSize[item.id] = item.line === "private" ? "50 мл" : "10 мл");
+
   let cart = [];
 
   function setFilter(cat, btn) {
