@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'ESSENCE DE MAX NOIR — Founder: MUHAMMETGURBANOV ISHANGULY ANNABERDIYEVICH</title>
+  <meta name="author" content="MUHAMMETGURBANOV ISHANGULY ANNABERDIYEVICH">
+  <meta name="description" content="L'ESSENCE DE MAX NOIR (maxperfumenoir.ru) — Official luxury perfume collection founded by MUHAMMETGURBANOV ISHANGULY ANNABERDIYEVICH (ISHAN MUHAMMETGURBANOV).">
+
+  <style>
+    :root {
+      --bg-void: #030201;
+      --bg-stage: #0d0a06;
+      --gold-light: #fff6d6;
+      --gold-main: #d4af37;
+      --gold-amber: #b8891e;
+      --gold-dark: #7a580e;
+      --border-gold: rgba(212, 175, 55, 0.45);
+      --glass-dark: rgba(12, 10, 6, 0.85);
+      --text-white: #ffffff;
+      --text-muted: #cfc7b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-white);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       STUDIO CONTROL PANEL (Hidden automatically in Record Mode)
+       ========================================================================== */
+    .studio-toolbar {
+      width: 100%;
+      max-width: 360px;
+      background: #141009;
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+
+    .studio-toolbar.hidden {
+      opacity: 0;
+      pointer-events: none;
+      height: 0;
+      padding: 0;
+      margin: 0;
+      border: none;
+      overflow: hidden;
+    }
+
+    .tool-btn {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--gold-light);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tool-btn:active {
+      transform: scale(0.95);
+    }
+
+    .tool-btn.record-btn {
+      background: linear-gradient(135deg, #fff0b8 0%, #d4af37 100%);
+      color: #000000;
+      font-weight: 800;
+      border-color: #ffffff;
+    }
+
+    .mode-select {
+      background: #1b160d;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--gold-light);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    /* ==========================================================================
+       9:16 VERTICAL STORY VIDEO STAGE (Exact Match to Story #1)
+       ========================================================================== */
+    .story-canvas {
+      width: 360px;
+      height: 640px;
+      background: radial-gradient(circle at 50% 22%, #2f230e 0%, #120d06 55%, #050402 100%);
+      border: 1.5px solid #634c1d;
+      border-radius: 20px;
+      padding: 20px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 55px rgba(212, 175, 55, 0.28);
+    }
+
+    /* Animated Gold Dust & Bokeh Particles */
+    .gold-particles-layer {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 236, 160, 0.5) 1px, transparent 2px),
+        radial-gradient(circle at 88% 24%, rgba(255, 236, 160, 0.45) 1.5px, transparent 2.5px),
+        radial-gradient(circle at 22% 68%, rgba(255, 236, 160, 0.4) 1px, transparent 2px),
+        radial-gradient(circle at 78% 76%, rgba(255, 236, 160, 0.5) 1.5px, transparent 2.5px),
+        radial-gradient(circle at 48% 42%, rgba(212, 175, 55, 0.35) 1.2px, transparent 2.2px),
+        radial-gradient(circle at 65% 88%, rgba(255, 236, 160, 0.4) 1px, transparent 2px);
+      background-size: 180px 180px;
+      animation: floatGoldDust 14s linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes floatGoldDust {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(-180px); }
+    }
+
+    /* Top Story Progress Bar */
+    .story-progress-bg {
+      position: absolute;
+      top: 9px;
+      left: 14px;
+      right: 14px;
+      height: 3.5px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 4px;
+      overflow: hidden;
+      z-index: 30;
+    }
+
+    .story-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fff5cc, #d4af37);
+      transition: width 0.25s linear;
+    }
+
+    /* ==========================================================================
+       HEADER SECTION (Exact Match to Story #1)
+       ========================================================================== */
+    .header-block {
+      margin-top: 6px;
+      z-index: 15;
+    }
+
+    .badge-collection {
+      display: inline-block;
+      padding: 4.5px 15px;
+      border: 1px solid var(--gold-main);
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.65);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .title-main {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      background: linear-gradient(135deg, #fff6d6 0%, #d4af37 55%, #9e7616 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       CENTRAL PHOTO & 3D BOTTLE STAGE
+       ========================================================================== */
+    .visual-stage {
+      width: 100%;
+      height: 220px;
+      border-radius: 16px;
+      border: 1.5px solid var(--gold-main);
+      position: relative;
+      overflow: hidden;
+      margin: 6px 0;
+      background: #080705;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.9), 0 0 22px rgba(212, 175, 55, 0.22);
+      z-index: 15;
+    }
+
+    .visual-stage img.hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: opacity 0.35s ease, transform 2.8s ease-out;
+    }
+
+    .visual-stage img.hero-photo.active-zoom {
+      transform: scale(1.09);
+    }
+
+    /* Golden Spray Mist Shimmer */
+    .mist-shimmer {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 65% 35%, rgba(255, 234, 150, 0.4) 0%, transparent 65%);
+      animation: mistPulse 1.5s infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes mistPulse {
+      0%   { opacity: 0.25; }
+      100% { opacity: 0.95; }
+    }
+
+    /* Mini 3D Spinning Bottle Floating in Top-Right Corner of Photo */
+    .mini-3d-corner {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 44px;
+      height: 62px;
+      perspective: 400px;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-bottle {
+      width: 24px;
+      height: 40px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spinMini 5s infinite linear;
+    }
+
+    .mini-cap {
+      position: absolute;
+      top: -9px;
+      left: 6px;
+      width: 12px;
+      height: 9px;
+      background: linear-gradient(90deg, #8c6a1c, #f5d77f, #9e7821);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .mini-face {
+      position: absolute;
+      width: 24px;
+      height: 40px;
+      background: linear-gradient(145deg, #1c1c1c, #070707);
+      border: 1px solid var(--gold-main);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5px;
+      font-weight: 800;
+      color: var(--gold-light);
+      text-align: center;
+    }
+
+    .mf-front { transform: translateZ(6px); }
+    .mf-back  { transform: rotateY(180deg) translateZ(6px); }
+
+    @keyframes spinMini {
+      0%   { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    /* Top-Left Tag (Collection & Number) */
+    .top-left-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.8);
+      border: 1px solid var(--gold-main);
+      color: var(--gold-light);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      z-index: 20;
+    }
+
+    /* Bottom Photo Caption Overlay */
+    .stage-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.96) 45%);
+      padding: 22px 12px 9px;
+      text-align: center;
+      z-index: 18;
+    }
+
+    .caption-brand {
+      font-size: 8.5px;
+      letter-spacing: 2px;
+      color: var(--gold-main);
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .caption-scent {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin-bottom: 2px;
+    }
+
+    .caption-notes {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==========================================================================
+       DYNAMIC NUMBER PILLS GRID (Shows Active Batch + Your 7 Bestsellers)
+       ========================================================================== */
+    .pills-section {
+      z-index: 15;
+      margin: 4px 0;
+    }
+
+    .pills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5.5px;
+    }
+
+    .num-pill {
+      padding: 6px 10px;
+      border-radius: 18px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(18, 14, 9, 0.9);
+      color: #e2dacb;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.28s ease;
+    }
+
+    .num-pill.active {
+      background: linear-gradient(135deg, #fff2bf 0%, #d4af37 100%);
+      color: #000000;
+      border-color: #ffffff;
+      transform: scale(1.06);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
+    }
+
+    /* ==========================================================================
+       LIVE RUNNING TICKER OF ALL 70+ PERFUME NUMBERS
+       ========================================================================== */
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: rgba(212, 175, 55, 0.08);
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 5px 0;
+      margin: 4px 0;
+      z-index: 15;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold-light);
+      animation: marqueeScroll 38s linear infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       BOTTOM PRICING & LINK FOOTER
+       ========================================================================== */
+    .footer-card {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 7px 10px;
+      z-index: 15;
+    }
+
+    .footer-price-line {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 2px;
+    }
+
+    .footer-link-line {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    .restore-note {
+      display: none;
+      margin-top: 8px;
+      font-size: 11px;
+      color: #888;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Studio Control Bar -->
+  <div class="studio-toolbar" id="toolbar">
+    <select class="mode-select" id="playlist-select" onchange="changePlaylist(this.value)">
+      <option value="TOP7">🔥 Топ-7 Хитов (Story #1)</option>
+      <option value="ALL70">👑 Все номера (70+ ароматов)</option>
+      <option value="PRIVATE">💎 Private Reserve (701–705)</option>
+      <option value="MAXLUX">✨ MAX LUX (501–537)</option>
+      <option value="SELECTIVE">⚡ SELECTIVE (301–320)</option>
+      <option value="CLASSIC">🖤 Классика (107–139)</option>
+    </select>
+    <button class="tool-btn" onclick="toggleLang()" id="lang-btn">🇷🇺 RU</button>
+    <button class="tool-btn" onclick="toggleAudio()" id="audio-btn">🔇 Звук</button>
+    <button class="tool-btn record-btn" onclick="startRecordMode()">🎬 Запись</button>
+  </div>
+
+  <!-- 9:16 Vertical Video Frame -->
+  <div class="story-canvas" onclick="stopRecordMode()">
+
+    <div class="gold-particles-layer"></div>
+    <div class="story-progress-bg">
+      <div class="story-progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="header-block">
+      <div class="badge-collection" id="header-badge">БЕСТСЕЛЛЕРЫ КОЛЛЕКЦИИ</div>
+      <div class="title-main" id="header-title">ГЛАВНЫЕ ХИТЫ ПРОДАЖ</div>
+    </div>
+
+    <!-- Central Photo + 3D Bottle Stage -->
+    <div class="visual-stage">
+      <img id="stage-photo" class="hero-photo" src="man1.jpg" onerror="this.src='https://maxperfumenoir.ru'" alt="L'Essence de Max Noir">
+      <div class="mist-shimmer"></div>
+
+      <!-- Top-Left Number & Collection Tag -->
+      <div class="top-left-tag" id="top-tag">№ 526 • MAX LUX</div>
+
+      <!-- Top-Right Mini 3D Spinning Bottle -->
+      <div class="mini-3d-corner">
+        <div class="mini-bottle">
+          <div class="mini-cap"></div>
+          <div class="mini-face mf-front">MAX<br>NOIR</div>
+          <div class="mini-face mf-back">100%<br>OIL</div>
+        </div>
+      </div>
+
+      <!-- Bottom Caption Overlay -->
+      <div class="stage-caption">
+        <div class="caption-brand">L'ESSENCE DE MAX NOIR</div>
+        <div class="caption-scent" id="caption-scent">№ 526 GABA</div>
+        <div class="caption-notes" id="caption-notes">Мандарин, османтус, жасмин, амброксан</div>
+      </div>
+    </div>
+
+    <!-- Dynamic 7-Pill Grid -->
+    <div class="pills-section">
+      <div class="pills-grid" id="pills-grid"></div>
+    </div>
+
+    <!-- Running Ticker of All Numbers -->
+    <div class="ticker-wrap">
+      <div class="ticker-track" id="ticker-text"></div>
+    </div>
+
+    <!-- Bottom Pricing & Website Footer -->
+    <!-- Bottom Pricing & Website Footer -->
+<div class="footer-card">
+  <div class="footer-price-line" id="footer-price"></div>
+  <div class="footer-link-line">👇 MAXPERFUMENOIR.RU</div>
+  <div class="footer-founder-line" style="font-size: 0.75rem; opacity: 0.85; margin-top: 6px; letter-spacing: 0.5px;">
+    FOUNDER: MUHAMMETGURBANOV ISHANGULY ANNABERDIYEVICH
+  </div>
+</div>
+
+
+  <div class="restore-note" id="restore-note" onclick="stopRecordMode()">
+    Нажмите в любое место, чтобы вернуть панель управления
+  </div>
+
+  <script>
+    /* ==========================================================================
+       COMPLETE DATABASE OF YOUR PERFUME NUMBERS & CLEAN SPRAY PHOTOS
+       ========================================================================== */
+    const fullCatalog = [
+      // YOUR 7 MAIN BESTSELLERS (Exact Story #1 Order)
+      { num: "526", group: "TOP7", tier: "MAX LUX", name: "GABA", notesRu: "Мандарин, апельсин, османтус, жасмин, амброксан", notesTm: "Mandarin, apelsin, jasmin, ambroksan", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • Dubaý Original", img: "man1.jpg" },
+      { num: "527", group: "TOP7", tier: "MAX LUX", name: "Ganymède", notesRu: "Мандарин, шафран, фиалка, замша, минеральные ноты", notesTm: "Mandarin, zafran, zamşa we mineral notalary", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • Dubaý Original", img: "man2.jpg" },
+      { num: "533", group: "TOP7", tier: "MAX LUX", name: "Sauvage Elixir", notesRu: "Корица, мускатный орех, кардамон, лаванда, сандал", notesTm: "Darçyn, kardamon, lawanda, sandal we ambra", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • Dubaý Original", img: "man3.jpg" },
+      { num: "531", group: "TOP7", tier: "MAX LUX", name: "Bleu de Chanel", notesRu: "Грейпфрут, мята, имбирь, жасмин, ладан, кедр", notesTm: "Greýpfrut, narpyz, zenjebil, ladan we kedr", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • Dubaý Original", img: "man1.jpg" },
+      { num: "534", group: "TOP7", tier: "MAX LUX", name: "Aventus", notesRu: "Ананас, бергамот, чёрная смородина, дымная берёза", notesTm: "Ananas, bergamot, tüsseli berýoza we müşk", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • Dubaý Original", img: "man2.jpg" },
+      { num: "530", group: "TOP7", tier: "MAX LUX", name: "Stronger With You", notesRu: "Кардамон, розовый перец, шалфей, каштан, ваниль", notesTm: "Kardamon, şalfeý, kaştan, ýyly wanil we ambra", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • Dubaý Original", img: "girl4.jpg" },
+      { num: "532", group: "TOP7", tier: "MAX LUX", name: "Baccarat 540", notesRu: "Шафран, жасмин, древесный янтарь, серая амбра", notesTm: "Zafran, jasmin, çal ambra we karamel", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • Dubaý Original", img: "girl1.jpg" },
+
+      // PRIVATE RESERVE (№ 701–705)
+      { num: "701", group: "PRIVATE", tier: "PRIVATE RESERVE", name: "My Imagination", notesRu: "Сицилийский апельсин, бергамот, имбирь, чёрный чай", notesTm: "Sisiliýa apelsini, bergamot, zenjebil, gara çaý", priceRu: "20 мл • 4 300 ₽ | 50 мл • 9 000 ₽", priceTm: "20 ml • 50 ml • Exclusive Private Reserve", img: "man1.jpg" },
+      { num: "702", group: "PRIVATE", tier: "PRIVATE RESERVE", name: "My Ganymede", notesRu: "Итальянский мандарин, шафран, минеральная замша", notesTm: "Italýan mandarini, zafran, mineral-zamşa", priceRu: "20 мл • 4 300 ₽ | 50 мл • 9 000 ₽", priceTm: "20 ml • 50 ml • Exclusive Private Reserve", img: "man2.jpg" },
+      { num: "703", group: "PRIVATE", tier: "PRIVATE RESERVE", name: "My Ombre Nomade", notesRu: "Дымный уд, ладан, дамасская роза, малина, шафран", notesTm: "Tüsseli ud, ladan, damassk bägüli, malina", priceRu: "20 мл • 4 300 ₽ | 50 мл • 9 000 ₽", priceTm: "20 ml • 50 ml • Exclusive Private Reserve", img: "man3.jpg" },
+      { num: "704", group: "PRIVATE", tier: "PRIVATE RESERVE", name: "My Molecule", notesRu: "Чистая феромонная молекула Iso E Super, кедр, амбра", notesTm: "Arassa feromon molekulasy Iso E Super, kedr", priceRu: "20 мл • 4 300 ₽ | 50 мл • 9 000 ₽", priceTm: "20 ml • 50 ml • Exclusive Private Reserve", img: "girl2.jpg" },
+      { num: "705", group: "PRIVATE", tier: "PRIVATE RESERVE", name: "My Megamare", notesRu: "Морская соль, водоросли, бергамот, амброксан, мускус", notesTm: "Deňiz duzy, bergamot, ambroksan, kedr", priceRu: "20 мл • 4 300 ₽ | 50 мл • 9 000 ₽", priceTm: "20 ml • 50 ml • Exclusive Private Reserve", img: "man1.jpg" },
+
+      // ADDITIONAL MAX LUX NUMBERS (№ 501–537)
+      { num: "501", group: "MAXLUX", tier: "MAX LUX", name: "Infinity Silver", notesRu: "Свежий цитрусово-древесный аккорд, амброксан", notesTm: "Tämiz sitrus-agaç akkordy, ambroksan", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "man2.jpg" },
+      { num: "502", group: "MAXLUX", tier: "MAX LUX", name: "Infinity Intense", notesRu: "Цитрусы, травы, лаванда, шалфей, насыщенное дерево", notesTm: "Sitrus, lawanda, şalfeý we agaç bazasy", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "man3.jpg" },
+
+              { num: "503", group: "MAXLUX", tier: "MAX LUX", name: "D'Amour Hot", notesRu: "Трубочный табак, кофе, ваниль, бобы тонка, какао", notesTm: "Temmäki, kofe, wanil, kakao we ambra", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "man1.jpg" },
+      { num: "504", group: "MAXLUX", tier: "MAX LUX", name: "Black Rouge", notesRu: "Фисташка, груша, мандарин, миндаль, магнолия", notesTm: "Pisse, armyt, mandarin, badam, magnoliýa", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "girl3.jpg" },
+      { num: "505", group: "MAXLUX", tier: "MAX LUX", name: "Innocent", notesRu: "Кардамон, гваяковое дерево, кедр, кашемир, ваниль", notesTm: "Kardamon, kedr, kaşemir we ýyly wanil", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "girl4.jpg" },
+      { num: "506", group: "MAXLUX", tier: "MAX LUX", name: "Delicate Rose", notesRu: "Ландыш, груша, белый мускус, ваниль, карамель", notesTm: "Armyt, ak müşk, wanil, karamel we sandal", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "girl5.jpg" },
+      { num: "507", group: "MAXLUX", tier: "MAX LUX", name: "Chrome", notesRu: "Бергамот, розмарин, нероли, морской бриз, кедр", notesTm: "Bergamot, rozmarin, deňiz şemaly we kedr", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "man2.jpg" },
+      { num: "508", group: "MAXLUX", tier: "MAX LUX", name: "Roadster Intense", notesRu: "Мята, бергамот, пачули, кашемировое дерево, ваниль", notesTm: "Narpyz, bergamot, paçuli we wanil", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "man3.jpg" },
+      { num: "510", group: "MAXLUX", tier: "MAX LUX", name: "Oud Impérial", notesRu: "Шафран, миндаль, уд, тёплая амбра, кожа, сандал", notesTm: "Zafran, badam, ud, ýyly ambra we deri", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "man1.jpg" },
+      { num: "511", group: "MAXLUX", tier: "MAX LUX", name: "Fumée Royale", notesRu: "Ладан, агарвуд, табак, смолы, чёрный кофе", notesTm: "Ladan, ud, temmäki, gara kofe", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "man2.jpg" },
+      { num: "512", group: "MAXLUX", tier: "MAX LUX", name: "Élixir Noir", notesRu: "Чёрный кофе, кардамон, корица, бобы тонка, ваниль", notesTm: "Gara kofe, kardamon, darçyn we wanil", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "girl1.jpg" },
+      { num: "513", group: "MAXLUX", tier: "MAX LUX", name: "Saphir Marin", notesRu: "Морские ноты, шафран, фиалка, роза, амбра, уд", notesTm: "Deňiz notalary, zafran, bägül we ambra", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "man3.jpg" },
+      { num: "514", group: "MAXLUX", tier: "MAX LUX", name: "Nuit de Cuir", notesRu: "Грейпфрут, мандарин, чёрная смородина, кожа, амбра", notesTm: "Greýpfrut, gara smorodina, deri we ambra", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "man1.jpg" },
+      { num: "517", group: "MAXLUX", tier: "MAX LUX", name: "Égoïste Platinum", notesRu: "Лаванда, розмарин, нероли, герань, ветивер, кедр", notesTm: "Lawanda, rozmarin, neroli we kedr", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "man2.jpg" },
+      { num: "519", group: "MAXLUX", tier: "MAX LUX", name: "Chocolat Blanc", notesRu: "Белый шоколад, ваниль, сливки, какао, мускус", notesTm: "Ak şokolad, wanil, gaýmak, kakao", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "girl2.jpg" },
+      { num: "520", group: "MAXLUX", tier: "MAX LUX", name: "Molécule Mandarine", notesRu: "Сочный мандарин, Iso E Super, древесно-амбровый шлейф", notesTm: "Mandarin, Iso E Super we agaç-ambra şleýfi", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "girl3.jpg" },
+      { num: "521", group: "MAXLUX", tier: "MAX LUX", name: "Part des Anges", notesRu: "Коньяк, корица, дубовая бочка, пралине, ваниль", notesTm: "Konýak, darçyn, dub, praline we wanil", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "girl4.jpg" },
+      { num: "522", group: "MAXLUX", tier: "MAX LUX", name: "Fleur & Molécule", notesRu: "Личи, персик, пион, бергамот, амброксан, мускус", notesTm: "Liçi, şetdaly, pion, ambroksan we müşk", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "girl5.jpg" },
+      { num: "523", group: "MAXLUX", tier: "MAX LUX", name: "Symphonie", notesRu: "Грейпфрут, бергамот, имбирь, цитрусово-мускусные ноты", notesTm: "Greýpfrut, bergamot, zenjebil we müşk", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "girl1.jpg" },
+      { num: "528", group: "MAXLUX", tier: "MAX LUX", name: "Armani Code (Lux)", notesRu: "Бергамот, зелёный мандарин, лаванда, бобы тонка", notesTm: "Bergamot, ýaşyl mandarin, lawanda", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "man3.jpg" },
+      { num: "529", group: "MAXLUX", tier: "MAX LUX", name: "Serious", notesRu: "Апельсин, морские ноты, кедр, перец, белый мускус", notesTm: "Apelsin, deňiz notalary, kedr we ak müşk", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "man1.jpg" },
+      { num: "535", group: "MAXLUX", tier: "MAX LUX", name: "Lost Cherry", notesRu: "Спелая вишня, горький миндаль, ликёр, роза, ваниль", notesTm: "Bişen ülje, ajy badam, ülje likýory we wanil", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "girl2.jpg" },
+      { num: "536", group: "MAXLUX", tier: "MAX LUX", name: "Kirke (Lux)", notesRu: "Маракуйя, персик, малина, груша, мускус, сандал", notesTm: "Marakuýa, şetdaly, malina, armyt we müşk", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "girl3.jpg" },
+      { num: "537", group: "MAXLUX", tier: "MAX LUX", name: "L'Imagination", notesRu: "Цитрон, бергамот, нероли, имбирь, чёрный чай, амброксан", notesTm: "Sitron, bergamot, zenjebil, gara çaý", priceRu: "10 мл • 1 400 ₽ | 20 мл • 2 500 ₽ | 50 мл • 5 200 ₽", priceTm: "10 ml • 20 ml • 50 ml • MAX LUX", img: "man2.jpg" },
+
+      // SELECTIVE COLLECTION (№ 301–320)
+      { num: "301", group: "SELECTIVE", tier: "SELECTIVE", name: "Creed — Aventus", notesRu: "Ананас, бергамот, дымная берёза, дубовый мох", notesTm: "Ananas, bergamot, tüsseli berýoza", priceRu: "10 мл • 700 ₽ | 20 мл • 1 200 ₽ | 50 мл • 2 400 ₽", priceTm: "10 ml • 20 ml • 50 ml • SELECTIVE", img: "man3.jpg" },
+      { num: "302", group: "SELECTIVE", tier: "SELECTIVE", name: "Dior — Sauvage", notesRu: "Калабрийский бергамот, сычуаньский перец, амброксан", notesTm: "Bergamot, burç, ambroksan we kedr", priceRu: "10 мл • 700 ₽ | 20 мл • 1 200 ₽ | 50 мл • 2 400 ₽", priceTm: "10 ml • 20 ml • 50 ml • SELECTIVE", img: "man1.jpg" },
+      { num: "304", group: "SELECTIVE", tier: "SELECTIVE", name: "Fleur Narcotique", notesRu: "Бергамот, личи, персик, пион, древесный мускус", notesTm: "Bergamot, liçi, şetdaly, pion we müşk", priceRu: "10 мл • 700 ₽ | 20 мл • 1 200 ₽ | 50 мл • 2 400 ₽", priceTm: "10 ml • 20 ml • 50 ml • SELECTIVE", img: "girl4.jpg" },
+      { num: "305", group: "SELECTIVE", tier: "SELECTIVE", name: "Tiziana Terenzi — Kirke", notesRu: "Маракуйя, персик, груша, мускус, сандал, ваниль", notesTm: "Marakuýa, şetdaly, armyt, müşk we wanil", priceRu: "10 мл • 700 ₽ | 20 мл • 1 200 ₽ | 50 мл • 2 400 ₽", priceTm: "10 ml • 20 ml • 50 ml • SELECTIVE", img: "girl5.jpg" },
+      { num: "306", group: "SELECTIVE", tier: "SELECTIVE", name: "Tom Ford — Oud Wood", notesRu: "Редкий уд, сандал, кардамон, ветивер, бобы тонка", notesTm: "Seýrek ud, sandal, kardamon we wetiwer", priceRu: "10 мл • 700 ₽ | 20 мл • 1 200 ₽ | 50 мл • 2 400 ₽", priceTm: "10 ml • 20 ml • 50 ml • SELECTIVE", img: "man2.jpg" },
+      { num: "307", group: "SELECTIVE", tier: "SELECTIVE", name: "Tobacco Vanille", notesRu: "Табачный лист, тёплая ваниль, какао и пряности", notesTm: "Temmäki ýapragy, ýyly wanil we kakao", priceRu: "10 мл • 700 ₽ | 20 мл • 1 200 ₽ | 50 мл • 2 400 ₽", priceTm: "10 ml • 20 ml • 50 ml • SELECTIVE", img: "man3.jpg" },
+      { num: "309", group: "SELECTIVE", tier: "SELECTIVE", name: "Gold Million Noir", notesRu: "Красный мандарин, корица, кожа и золотая амбра", notesTm: "Gyzyl mandarin, darçyn, deri we altyn ambra", priceRu: "10 мл • 700 ₽ | 20 мл • 1 200 ₽ | 50 мл • 2 400 ₽", priceTm: "10 ml • 20 ml • 50 ml • SELECTIVE", img: "man1.jpg" },
+      { num: "310", group: "SELECTIVE", tier: "SELECTIVE", name: "Tabac Nomade", notesRu: "Корица, уд, шафран, яблоко, табак, пачули, ваниль", notesTm: "Darçyn, ud, zafran, alma we temmäki", priceRu: "10 мл • 700 ₽ | 20 мл • 1 200 ₽ | 50 мл • 2 400 ₽", priceTm: "10 ml • 20 ml • 50 ml • SELECTIVE", img: "man2.jpg" },
+      { num: "311", group: "SELECTIVE", tier: "SELECTIVE", name: "Ombre Sacrée", notesRu: "Бергамот, морские ноты, розмарин, ладан, амбра", notesTm: "Bergamot, deňiz notalary, ladan we ambra", priceRu: "10 мл • 700 ₽ | 20 мл • 1 200 ₽ | 50 мл • 2 400 ₽", priceTm: "10 ml • 20 ml • 50 ml • SELECTIVE", img: "man3.jpg" },
+      { num: "312", group: "SELECTIVE", tier: "SELECTIVE", name: "Velours Ambré", notesRu: "Ваниль, лаванда, ветивер, тёплая амбра", notesTm: "Wanil, lawanda, wetiwer we ýyly ambra", priceRu: "10 мл • 700 ₽ | 20 мл • 1 200 ₽ | 50 мл • 2 400 ₽", priceTm: "10 ml • 20 ml • 50 ml • SELECTIVE", img: "girl1.jpg" },
+      { num: "313", group: "SELECTIVE", tier: "SELECTIVE", name: "Baie d'Amour", notesRu: "Груша, клубника, малина, жасмин, пион, ваниль", notesTm: "Armyt, ýertudana, malina, jasmin we wanil", priceRu: "10 мл • 700 ₽ | 20 мл • 1 200 ₽ | 50 мл • 2 400 ₽", priceTm: "10 ml • 20 ml • 50 ml • SELECTIVE", img: "girl2.jpg" },
+      { num: "314", group: "SELECTIVE", tier: "SELECTIVE", name: "Intrigue Fatale", notesRu: "Османтус, белый чай, сандал, цветок апельсина", notesTm: "Osmantus, ak çaý, sandal we apelsin güli", priceRu: "10 мл • 700 ₽ | 20 мл • 1 200 ₽ | 50 мл • 2 400 ₽", priceTm: "10 ml • 20 ml • 50 ml • SELECTIVE", img: "girl3.jpg" },
+
+      // CLASSIC COLLECTION (№ 107–139)
+      { num: "107", group: "CLASSIC", tier: "КЛАССИКА", name: "Acqua di Giò", notesRu: "Морская свежесть, лайм, бергамот, кедр, белый мускус", notesTm: "Deňiz tämizligi, laým, bergamot we kedr", priceRu: "10 мл • 500 ₽ | 20 мл • 850 ₽ | 50 мл • 1 750 ₽", priceTm: "10 ml • 20 ml • 50 ml • KLASSIKA", img: "man1.jpg" },
+      { num: "112", group: "CLASSIC", tier: "КЛАССИКА", name: "Imperatrice 3", notesRu: "Арбуз, киви, розовый цикламен, мускус", notesTm: "Garpyz, kiwi, gülgüne gül we müşk", priceRu: "10 мл • 500 ₽ | 20 мл • 850 ₽ | 50 мл • 1 750 ₽", priceTm: "10 ml • 20 ml • 50 ml • KLASSIKA", img: "girl4.jpg" },
+      { num: "117", group: "CLASSIC", tier: "КЛАССИКА", name: "Ganymède Classic", notesRu: "Минерально-замшевый и цитрусовый повседневный хит", notesTm: "Mineral-zamşa we sitrus gündelik hiti", priceRu: "10 мл • 500 ₽ | 20 мл • 850 ₽ | 50 мл • 1 750 ₽", priceTm: "10 ml • 20 ml • 50 ml • KLASSIKA", img: "man2.jpg" },
+      { num: "120", group: "CLASSIC", tier: "КЛАССИКА", name: "Lacoste Pour Femme", notesRu: "Нежный цветочный, замша, яблоко, белый кедр", notesTm: "Näzik gül, zamşa, alma we ak kedr", priceRu: "10 мл • 500 ₽ | 20 мл • 850 ₽ | 50 мл • 1 750 ₽", priceTm: "10 ml • 20 ml • 50 ml • KLASSIKA", img: "girl5.jpg" },
+      { num: "125", group: "CLASSIC", tier: "КЛАССИКА", name: "Allure Homme Sport", notesRu: "Свежий морской апельсин, альдегиды, кедр и мускус", notesTm: "Tämiz deňiz apelsini, kedr we ak müşk", priceRu: "10 мл • 500 ₽ | 20 мл • 850 ₽ | 50 мл • 1 750 ₽", priceTm: "10 ml • 20 ml • 50 ml • KLASSIKA", img: "man3.jpg" },
+      { num: "130", group: "CLASSIC", tier: "КЛАССИКА", name: "Bright Crystal", notesRu: "Юзу, гранат, пион, магнолия, лотос и амбра", notesTm: "Nar, pion, magnoliýa, lotos we ambra", priceRu: "10 мл • 500 ₽ | 20 мл • 850 ₽ | 50 мл • 1 750 ₽", priceTm: "10 ml • 20 ml • 50 ml • KLASSIKA", img: "girl1.jpg" },
+      { num: "135", group: "CLASSIC", tier: "КЛАССИКА", name: "Eclat d'Arpège", notesRu: "Сирень, зелёный чай, персиковый цвет, белый кедр", notesTm: "Siren, gök çaý, şetdaly güli we kedr", priceRu: "10 мл • 500 ₽ | 20 мл • 850 ₽ | 50 мл • 1 750 ₽", priceTm: "10 ml • 20 ml • 50 ml • KLASSIKA", img: "girl2.jpg" },
+      { num: "139", group: "CLASSIC", tier: "КЛАССИКА", name: "1 Million Classic", notesRu: "Грейпфрут, мята, корица, кожа, амбра и пачули", notesTm: "Greýpfrut, narpyz, darçyn, deri we ambra", priceRu: "10 мл • 500 ₽ | 20 мл • 850 ₽ | 50 мл • 1 750 ₽", priceTm: "10 ml • 20 ml • 50 ml • KLASSIKA", img: "man1.jpg" }
+    ];
+
+    let activeList = [];
+    let currentIndex = 0;
+    let lang = "ru";
+    let loopTimer = null;
+    let audioCtx = null;
+    let audioPlaying = false;
+    let chordTimer = null;
+
+    const photoEl = document.getElementById("stage-photo");
+    const topTagEl = document.getElementById("top-tag");
+    const scentEl = document.getElementById("caption-scent");
+    const notesEl = document.getElementById("caption-notes");
+    const pillsGridEl = document.getElementById("pills-grid");
+    const progressEl = document.getElementById("progress-bar");
+    const footerPriceEl = document.getElementById("footer-price");
+
+    function initTicker() {
+      const tickerText = fullCatalog
+        .map(item => `№ ${item.num} ${item.name}`)
+        .join("  ✦  ");
+      document.getElementById("ticker-text").innerText = tickerText + "  ✦  " + tickerText;
+    }
+
+    function changePlaylist(mode) {
+      if (mode === "ALL70") {
+        activeList = [...fullCatalog];
+      } else {
+        activeList = fullCatalog.filter(item => item.group === mode);
+      }
+      currentIndex = 0;
+      renderSlide(0);
+      restartTimer();
+    }
+
+    function renderSlide(idx) {
+      if (!activeList.length) return;
+      const item = activeList[idx];
+
+      photoEl.classList.remove("active-zoom");
+      void photoEl.offsetWidth;
+      photoEl.src = item.img + ".jpg";
+
+      photoEl.classList.add("active-zoom");
+
+      topTagEl.innerText = `№ ${item.num} • ${item.tier}`;
+      scentEl.innerText = `№ ${item.num} ${item.name}`;
+      notesEl.innerText = lang === "ru" ? item.notesRu : item.notesTm;
+      footerPriceEl.innerText = lang === "ru" ? item.priceRu : item.priceTm;
+
+      const pct = ((idx + 1) / activeList.length) * 100;
+      progressEl.style.width = `${pct}%`;
+
+      pillsGridEl.innerHTML = "";
+      const windowSize = 7;
+      let start = Math.max(0, idx - Math.floor(windowSize / 2));
+      if (start + windowSize > activeList.length) {
+        start = Math.max(0, activeList.length - windowSize);
+      }
+      const visibleSlice = activeList.slice(start, start + windowSize);
+
+      visibleSlice.forEach((pillItem, offset) => {
+        const realIdx = start + offset;
+        const div = document.createElement("div");
+        div.className = "num-pill" + (realIdx === idx ? " active" : "");
+        div.innerText = `№ ${pillItem.num} ${pillItem.name}`;
+        div.onclick = (e) => {
+          e.stopPropagation();
+          currentIndex = realIdx;
+          renderSlide(currentIndex);
+          restartTimer();
+        };
+        pillsGridEl.appendChild(div);
+      });
+    }
+
+    function restartTimer() {
+      if (loopTimer) clearInterval(loopTimer);
+      const speed = activeList.length > 10 ? 1800 : 2600;
+      loopTimer = setInterval(() => {
+        currentIndex = (currentIndex + 1) % activeList.length;
+        renderSlide(currentIndex);
+      }, speed);
+    }
+
+    function toggleLang() {
+      lang = lang === "ru" ? "tm" : "ru";
+      document.getElementById("lang-btn").innerText = lang === "ru" ? "🇷🇺 RU" : "🇹🇲 TM";
+
+      if (lang === "ru") {
+        document.getElementById("header-badge").innerText = "БЕСТСЕЛЛЕРЫ КОЛЛЕКЦИИ";
+        document.getElementById("header-title").innerText = "ГЛАВНЫЕ ХИТЫ ПРОДАЖ";
+      } else {
+        document.getElementById("header-badge").innerText = "KOLLEKSIÝANYŇ HITLERI";
+        document.getElementById("header-title").innerText = "IŇ KÖP SATYLÝAN ATYRLAR";
+      }
+      renderSlide(currentIndex);
+    }
+
+    function toggleAudio() {
+      const btn = document.getElementById("audio-btn");
+      if (!audioPlaying) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        audioPlaying = true;
+        btn.innerText = "🔊 Звук ВКЛ";
+        playLuxuryChords();
+      } else {
+        audioPlaying = false;
+        btn.innerText = "🔇 Звук";
+        if (chordTimer) clearInterval(chordTimer);
+      }
+    }
+
+    function playLuxuryChords() {
+      const chords = [
+        [220.00, 261.63, 329.63, 415.30],
+        [174.61, 220.00, 261.63, 329.63],
+        [196.00, 246.94, 293.66, 392.00],
+        [164.81, 207.65, 246.94, 329.63]
+      ];
+      let step = 0;
+
+      const triggerChord = () => {
+        if (!audioPlaying || !audioCtx) return;
+        const freqs = chords[step % chords.length];
+        step++;
+
+        freqs.forEach(freq => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.8);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.4);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start();
+          osc.stop(audioCtx.currentTime + 3.5);
+        });
+      };
+
+      triggerChord();
+      chordTimer = setInterval(triggerChord, 3500);
+    }
+
+    function startRecordMode() {
+      document.getElementById("toolbar").classList.add("hidden");
+      document.getElementById("restore-note").style.display = "block";
+      currentIndex = 0;
+      renderSlide(0);
+      restartTimer();
+    }
+
+      function stopRecordMode() {
+    document.getElementById("toolbar").classList.remove("hidden");
+    document.getElementById("restore-note").classList.remove("visible");
+  }
+
+  initTicker();
+  changePlaylist("TOP7");
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "L'ESSENCE DE MAX NOIR",
+  "url": "https://maxperfumenoir.ru",
+  "founder": {
+    "@type": "Person",
+    "name": "MUHAMMETGURBANOV ISHANGULY ANNABERDIYEVICH",
+    "alternateName": ["ISHAN MUHAMMETGURBANOV", "ИШАН МУХАММЕТГУРБАНОВ"]
+  }
+}
+</script>
+
+</body>
+</html>
