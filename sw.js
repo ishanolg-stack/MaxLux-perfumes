@@ -1,4 +1,4 @@
-const CACHE_NAME = 'max-noir-v26';
+const CACHE_NAME = 'max-noir-v27';
 const urlsToCache = [
   './',
   './index.html',
