@@ -356,7 +356,7 @@
   <h1>L'ESSENCE DE MAX</h1>
   <div class="sub-noir">NOIR</div>
   <p>Номерная парфюмерия в стеклянных флаконах-спреях <strong>10 мл / 20 мл / 50 мл</strong>.<br>
-  <strong>Стойкость:</strong> 8–12+ часов на коже • 2–3 дня на одежде. Есть тестеры.</p>
+  <strong>Стойкость:</strong> 14+ часов на коже • 2–3 дня на одежде. Есть тестеры.</p>
   <button class="install-btn" id="install-btn" onclick="installApp()">📲 Установить как приложение на телефон</button>
 </header>
   <!-- 1. QR SCAN CONFIRMATION BANNER -->
@@ -368,6 +368,26 @@
     Добро пожаловать в <strong>L'ESSENCE DE MAX NOIR</strong>! Вы открыли официальный каталог мастера-парфюмера. Выберите аромат ниже и отправьте заказ в один клик.
   </div>
 </div>
+  <div style="max-width:920px; margin:14px auto 8px; padding:18px 20px; background:#14141a; border:1px solid rgba(212,175,55,0.45); border-radius:14px; text-align:left; line-height:1.6;">
+    <div style="color:#d4af37; font-size:12px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; margin-bottom:6px;">
+      👑 Авторский парфюм • MERV (Limited Edition)
+    </div>
+    <div style="color:#ffffff; font-size:16px; font-weight:700; margin-bottom:10px;">
+      Родом из древнего Мерва. Даёт не просто роскошный запах — а уверенность и внутреннюю силу.
+    </div>
+    <p style="color:#d4d4dc; font-size:13.5px; margin:0 0 10px;">
+      <strong>MERV (Pour Homme &amp; Pour Femme)</strong> — первый авторский парфюм, вдохновлённый величием <strong>древнего Мерва</strong> — легендарной жемчужины Шёлкового пути, земли царей, драгоценных смол, шафрана и благородной древесины Востока.
+    </p>
+    <p style="color:#d4d4dc; font-size:13.5px; margin:0 0 10px;">
+      Когда вы носите <strong>MERV</strong>, меняется ваше внутреннее состояние: выпрямляется спина, появляется железная уверенность в себе, спокойное превосходство и харизма, которая притягивает взгляды ещё до того, как вы произнесли первое слово.
+    </p>
+    <div style="color:#e5e5ea; font-size:13px; border-top:1px solid rgba(212,175,55,0.2); padding-top:10px; margin-top:4px;">
+      🔥 <strong>Шлейф, который останавливает на улице</strong> — люди оборачиваются вам вслед и запоминают ваш образ.<br>
+      ⏱ <strong>14+ часов на коже</strong> — глубокое, дорогое раскрытие с утра до поздней ночи.<br>
+      👔 <strong>От стирки до стирки на одежде</strong> — максимальная концентрация и феноменальная стойкость.
+    </div>
+  </div>
+
 
 
 <div class="search-wrap">
@@ -462,7 +482,7 @@
   lux:       { "10 мл": 1400, "20 мл": 2500, "50 мл": 5200 },
   selective: { "10 мл": 700,  "20 мл": 1200, "50 мл": 2400 },
   classic:   { "10 мл": 500,  "20 мл": 850,  "50 мл": 1750 },
-  private:   { "20 мл": 4300, "50 мл": 9000 }
+
 
 };
 
@@ -471,23 +491,9 @@
     
 
   const ITEMS = [
-      // ================ PRIVATE RESERVE (№ 701-704 • 50 МЛ | 9 000 ₽) ================
-  { id: "701", line: "private", code: "№ 701 • PRIVATE RESERVE", hit: true, name: "My Imagination", gender: "Унисекс", notes: "Сицилийский апельсин, калабрийский бергамот, имбирь, цейлонская корица, китайский чёрный чай, амброксан", desc: "Авторская ручная сборка из оригинального концентрата в плотности Extrait de Parfum. Стойкость до 24 часов. Только 50 мл." },
-  { id: "702", line: "private", code: "№ 702 • PRIVATE RESERVE", hit: true, name: "My Ganymede", gender: "Унисекс", notes: "Итальянский мандарин, шафран, лист фиалки, минеральная замша, древесный аккорд", desc: "Авторская ручная сборка из оригинального концентрата в плотности Extrait de Parfum. Стойкость более 24 часов. Только 50 мл." },
-  { id: "703", line: "private", code: "№ 703 • PRIVATE RESERVE", hit: true, name: "My Ombre Nomade", gender: "Унисекс", notes: "Дымный уд, ладан, дамасская роза, спелая малина, шафран", desc: "Авторская ручная сборка из оригинального концентрата в плотности Extrait de Parfum. Максимальная плотность и стойкость. Только 50 мл." },
-  { id: "704", line: "private", code: "№ 704 • PRIVATE RESERVE", hit: true, name: "My Molecule", gender: "Унисекс", notes: "Чистая феромонная молекула Iso E Super (бархатистый кедр, тёплая амбра)", desc: "Авторский Pure Iso E Super Extract высокой плотности. Подстраивается под химию кожи и создаёт притягательный шлейф. Только 50 мл." },
-  { id: "705", line: "private", code: "№ 705 • PRIVATE RESERVE", hit: true, name: "My Megamare", gender: "Унисекс", notes: "Морская соль, водоросли, бергамот, амброксан, кедр, мускус", desc: "Ручная сборка на основе оригинального концентрата. Extrait de Parfum, 50 мл." },
-      { id: "706", line: "private", code: "№ 706 • PRIVATE RESERVE", hit: true, name: "L'ESSENCE DE MAX — Aventus Noir Intense (Мужской)", gender: "Мужской", notes: "Лимон, ананас, чёрная смородина, дымная берёза, серая амбра (мотив Creed Aventus)" },
-  { id: "707", line: "private", code: "№ 707 • PRIVATE RESERVE", hit: true, name: "L'ESSENCE DE MAX — Layton Nocturne (Унисекс)", gender: "Унисекс", notes: "Хрустящее яблоко, лаванда, кардамон, ваниль, сандал (мотив PDM Layton)" },
-  { id: "708", line: "private", code: "№ 708 • PRIVATE RESERVE", hit: true, name: "L'ESSENCE DE MAX — Althaïr Vanille (Унисекс)", gender: "Унисекс", notes: "Бурбонская ваниль, кардамон, корица, амброксан, гваяк (мотив PDM Althaïr)" },
-  { id: "709", line: "private", code: "№ 709 • PRIVATE RESERVE", hit: true, name: "L'ESSENCE DE MAX — Town & Country Royal (Унисекс)", gender: "Унисекс", notes: "Можжевельник, шалфей, белый чай, сандал, серая амбра (мотив Clive Christian)" },
-  { id: "710", line: "private", code: "№ 710 • PRIVATE RESERVE", hit: true, name: "L'ESSENCE DE MAX — Coco Mademoiselle Luxe (Женский)", gender: "Женский", notes: "Апельсин, бергамот, роза, жасмин, пачули, белый мускус (мотив Chanel)" },
-  { id: "711", line: "private", code: "№ 711 • PRIVATE RESERVE", hit: true, name: "L'ESSENCE DE MAX — Angels' Share D'Or (Унисекс)", gender: "Унисекс", notes: "Корица, сладкие финики, пралине, коньячная ваниль, бобы тонка (мотив Kilian)" },
-  { id: "712", line: "private", code: "№ 712 • PRIVATE RESERVE", hit: true, name: "L'ESSENCE DE MAX — Encens Royal (Унисекс)", gender: "Унисекс", notes: "Благородный ладан, чёрный перец, сухой кедр, амбра (мотив Amouage Interlude)" },
-  { id: "713", line: "private", code: "№ 713 • PRIVATE RESERVE", hit: true, name: "L'ESSENCE DE MAX — Prune Épicée (Унисекс)", gender: "Унисекс", notes: "Сливовый ликёр, шафран, корица, амбра, бензоин (нишевый эликсир)" },
-  { id: "714", line: "private", code: "№ 714 • PRIVATE RESERVE", hit: true, name: "L'ESSENCE DE MAX — Ombre d'Or (Унисекс)", gender: "Унисекс", notes: "Малина, шафран, дымный уд, кожа, амбра (мотив LV Ombre Nomade)" },
-  { id: "715", line: "private", code: "№ 715 • PRIVATE RESERVE", hit: true, name: "L'ESSENCE DE MAX — Nuit Électrique Bleu (Мужской)", gender: "Мужской", notes: "Кардамон, имбирь, лаванда, герань, кедр (мотив YSL Bleu Électrique)" },
-  { id: "716", line: "private", code: "№ 716 • PRIVATE RESERVE", hit: true, name: "L'ESSENCE DE MAX — Oriana Velours (Женский)", gender: "Женский", notes: "Сладкий маршмеллоу, малина, мандарин, ваниль, мускус (мотив PDM Oriana)" },
+        // ================ АВТОРСКИЙ ПАРФЮМ (LIMITED EDITION 2027)
+    { id: "700", line: "lux", customPrice: { "10 мл": 2300, "20 мл": 4200, "50 мл": 8800 }, code: "№ 700 • MAX LUX • АВТОРСКИЙ", hit: true, name: "L'ESSENCE DE MAX — MERV Pour Homme (Limited Edition)", gender: "Мужской", notes: "Бергамот, сычуаньский перец, шафран, замша, пихтовая смола, серая амбра, выдержанный кедр" },
+  { id: "701", line: "lux", customPrice: { "10 мл": 2300, "20 мл": 4200, "50 мл": 8800 }, code: "№ 701 • MAX LUX • АВТОРСКИЙ", hit: true, name: "L'ESSENCE DE MAX — MERV Pour Femme (Limited Edition)", gender: "Женский", notes: "Шафран, дамасская роза, инжир, сандал, белая амбра, ваниль, драгоценный уд" },
 
 
     // ================= 1. MAX LUX (№ 501–537 • 37 ароматов) =================
@@ -616,7 +622,7 @@
   { id: "627", line: "lux", code: "№ 627 • MAX LUX", hit: false, name: "L'ESSENCE DE MAX — Caramel Salé Oud (Унисекс)", gender: "Унисекс", notes: "Тягучая солёная карамель, тёплая амбра, мягкий уд, ваниль" },
   { id: "628", line: "lux", code: "№ 628 • MAX LUX", hit: false, name: "L'ESSENCE DE MAX — Musc Blanc Pur (Унисекс)", gender: "Унисекс", notes: "Аромат чистоты, белый хлопок, пудровый мускус, белые цветы (мотив Montale)" },
   { id: "629", line: "lux", code: "№ 629 • MAX LUX", hit: false, name: "L'ESSENCE DE MAX — Bois Fumé Intense (Унисекс)", gender: "Унисекс", notes: "Дымный гваяк, лакричник, карамель, ваниль, ладан" },
-  { id: "630", line: "lux", code: "№ 630 • MAX LUX", hit: true, name: "L'ESSENCE DE MAX — MARGIANA 🇹🇲 (Унисекс)", gender: "Унисекс", notes: "Бергамот, чёрный чай, минеральная замша, шафран, серая амбра, кедр • Плотный стойкий унисекс (2–3 дня)" },
+  
 
 
 
@@ -673,7 +679,8 @@
 
   let activeFilter = "all";
   let selectedSize = {};
-  ITEMS.forEach(item => selectedSize[item.id] = item.line === "private" ? "50 мл" : "10 мл");
+    ITEMS.forEach(item => selectedSize[item.id] = "10 мл");
+
 
   let cart = [];
 
@@ -705,7 +712,8 @@
     });
 
     filtered.forEach(item => {
-      const priceTable = PRICING[item.line];
+        const priceTable = item.customPrice || PRICING[item.line];
+
       const curSz = selectedSize[item.id];
       const curPrice = priceTable[curSz];
 
@@ -746,12 +754,14 @@
                   <stop offset="100%" stop-color="#9e7625"/>
                 </linearGradient>
               </defs>
-              <path d="M12 78 L12 12 L50 50 L88 12 L88 78 L63 71 L71 61 L64 49" fill="none" stroke="url(#maxGold)" stroke-width="5.5" stroke-linejoin="miter"/>
+
               <path d="M12 78 L37 71 L29 61 L36 49" fill="none" stroke="url(#maxGold)" stroke-width="5.5" stroke-linejoin="miter"/>
               <path d="M22 35 L50 63 L78 35" fill="none" stroke="url(#maxGold)" stroke-width="5.5" stroke-linecap="square"/>
             </svg>
             <div style="font-size:${curSz.includes('50') ? '5.5px' : curSz.includes('20') ? '5.5px' : '6px'}; transform:${curSz.includes('10') ? 'scale(0.54)' : 'none'}; letter-spacing:0.3px; color:#d4af37; text-transform:uppercase; white-space:nowrap;">L'ESSENCE DE MAX</div>
-            <div style="font-size:${curSz.includes('50') ? '9.5px' : curSz.includes('20') ? '9.5px' : '6px'}; font-weight:700; color:#ffffff; margin:3px 0; line-height:1.15;">${item.name}</div>
+                  <div style="font-size:${curSz.includes('50') ? '8px' : curSz.includes('20') ? '7px' : '5.5px'}; color:#ffffff; font-weight:700; margin-top:2px; line-height:1.15;">${item.name.replace(/^L'ESSENCE DE MAX\s*[—-]\s*/i, '')}</div>
+
+
             <div style="font-size:${curSz.includes('50') ? '7px' : curSz.includes('20') ? '7px' : '5px'}; color:#cccccc;">${curSz}</div>
           </div>
 
